@@ -1,8 +1,8 @@
-# AI-A2F-LLMaaS-Stage
+ # AI-A2F-LLMaaS-Stage
 
-> **العربية:** مشروع منبثق عن مقترح لمسابقة وطنية — منظومة تحليل مالي ومحاسبي هجينة تفصل **الحساب الحتمي (Deterministic Accounting & MDM)** عن **طبقة الاستدلال والتوليد (RAG / LLMaaS)**، مع دعم المخرجات ثنائية اللغة (العربية/الإنجليزية) ومسار تدقيق كامل (**Audit Trail**).
+> مشروع منبثق عن مقترح لمسابقة وطنية — منظومة تحليل مالي ومحاسبي هجينة تفصل **الحساب الحتمي (Deterministic Accounting & MDM)** عن **طبقة الاستدلال والتوليد (RAG / LLMaaS)**، مع دعم المخرجات ثنائية اللغة (العربية/الإنجليزية) ومسار تدقيق كامل (**Audit Trail**).
 >
-> **English:** A project derived from a national competition proposal — a hybrid financial and accounting analytics system that separates **Deterministic Accounting & MDM** from the **Reasoning & Generation Layer (RAG / LLMaaS)**, with bilingual outputs (Arabic/English) and a full **Audit Trail**.
+> A project derived from a national competition proposal — a hybrid financial and accounting analytics system that separates **Deterministic Accounting & MDM** from the **Reasoning & Generation Layer (RAG / LLMaaS)**, with bilingual outputs (Arabic/English) and a full **Audit Trail**.
 
 ---
 
