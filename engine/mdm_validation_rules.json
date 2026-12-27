@@ -1,0 +1,36 @@
+{
+  "policy_id": "MDM-PRE-INGEST-DEC03",
+  "mode": "fail_closed_before_posting",
+  "rules": [
+    {
+      "rule_id": "MDM-01",
+      "field": "currency",
+      "requirement": "iso_4217_non_empty",
+      "severity": "blocker"
+    },
+    {
+      "rule_id": "MDM-02",
+      "field": "account_code",
+      "requirement": "must_exist_in_sector_coa_master",
+      "severity": "blocker"
+    },
+    {
+      "rule_id": "MDM-03",
+      "field": "journal_entry",
+      "requirement": "double_entry_balanced_and_distinct_accounts",
+      "severity": "blocker"
+    },
+    {
+      "rule_id": "MDM-04",
+      "field": "posting_date",
+      "requirement": "chronological_order_and_valid_period",
+      "severity": "warning"
+    },
+    {
+      "rule_id": "MDM-05",
+      "field": "source_attribution",
+      "requirement": "provenance_and_access_date_present",
+      "severity": "blocker"
+    }
+  ]
+}

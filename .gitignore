@@ -1,0 +1,88 @@
+# ============================================================
+# AR: 1. الأسرار ومتغيرات البيئة (لا تُرفع أبداً) — مشروع AI-A2F
+# EN: 1. Secrets & environment files (never commit) — AI-A2F
+# ============================================================
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.secret
+secrets/
+
+# AR: إبقاء القالب المرجعي بدون مفاتيح حقيقية | EN: Keep template without real keys
+!.env.example
+
+# ============================================================
+# AR: 2. ملفات Python وبيئات العمل الافتراضية
+# EN: 2. Python artifacts & virtual environments
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# ============================================================
+# AR: 3. اختبارات الجودة والكاش (pytest / ruff / mypy)
+# EN: 3. Quality checks & caches (pytest / ruff / mypy)
+# ============================================================
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# ============================================================
+# AR: 4. مخرجات التشغيل المحلية وسجلات [EXTERNAL_OPEN_WEIGHT_LLMaaS] (DEC-03)
+# EN: 4. Local run outputs & [EXTERNAL_OPEN_WEIGHT_LLMaaS] audit logs (DEC-03)
+# ============================================================
+**/rag_knowledge_store.jsonl
+**/latest_bilingual_report.json
+**/pending_journal_entries.jsonl
+**/audit_trail.jsonl
+**/llm_audit_log.jsonl
+**/print_enterprise_*.md
+**/print_ministry_*.md
+frozen_snapshots/
+
+# AR: قواعد بيانات محلية (إن أُنشئت في المرحلة 3) | EN: Local DBs (Stage 3+)
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================
+# AR: 5. إعدادات المحرر ونظام التشغيل (VS Code / Windows)
+# EN: 5. Editor & OS files (VS Code / Windows)
+# ============================================================
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.log
+*.tmp
+*.bak
+*.orig

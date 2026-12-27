@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "contract_version": "1.2.1",
+    "project_id": "AI-A2F-Research",
+    "project_code": "DEC-03",
+    "default_language": "ar",
+    "supported_languages": ["ar", "en"],
+    "currency_code": "EGP",
+    "default_context": "EGY",
+    "supported_contexts": ["EGY", "SAU", "MAR", "MULTI_FX"],
+    "parity_rule": "exact_keys_and_governance_scope",
+    "documentation_ar": "عقد واجهة ثنائي اللغة يربط العملات والسياقات (EGY/SAU/MAR/MULTI_FX) والمخرجات الخمسة مع الحفاظ على المفاتيح السابقة.",
+    "documentation_en": "Bilingual UI contract binding currencies and contexts (EGY/SAU/MAR/MULTI_FX) and the five deliverables while preserving legacy keys."
+  },
+  "provenance_note": {
+    "egypt_sovereign_data_used": false,
+    "target_sovereign_contexts": ["MAR", "SAU"],
+    "ar": "مشروع بحثي تدريبي نشأ استجابة لدعوات هاكاثون إمباكت (ITIDA) دون أي بيانات سيادية مصرية، وبتوثيق مزدوج لد. صفاء وم. نسرين.",
+    "en": "Repurposed R&D/training project initiated from Impact Hackathon (ITIDA) invitations with zero Egyptian sovereign data and AR/EN review support."
+  },
+  "currency_contexts": {
+    "EGY": {
+      "iso": "EGP",
+      "ar": "ج.م",
+      "en": "EGP",
+      "label_ar": "مصر (الاحتفاظ بالبرمجة الحالية)",
+      "label_en": "Egypt (Legacy Baseline)",
+      "decimals": 2
+    },
+    "SAU": {
+      "iso": "SAR",
+      "ar": "ر.س",
+      "en": "SAR",
+      "label_ar": "السعودية (المرجع السيادي)",
+      "label_en": "Saudi Arabia (Sovereign Reference)",
+      "decimals": 2
+    },
+    "MAR": {
+      "iso": "MAD",
+      "ar": "د.م",
+      "en": "MAD",
+      "label_ar": "المغرب (الربط الموازناتي)",
+      "label_en": "Morocco (Budget Linkage)",
+      "decimals": 2
+    },
+    "MULTI_FX": {
+      "iso": "MULTI_FX",
+      "ar": "متعدد العملات (SAR/MAD/EGP/USD)",
+      "en": "Multi-FX (SAR/MAD/EGP/USD)",
+      "label_ar": "المجموعة الموحدة (متعدد الجنسيات)",
+      "label_en": "Consolidated Group (Multi-FX)",
+      "decimals": 2
+    }
+  },
+  "context_selector": {
+    "label": {
+      "ar": "السياق الجغرافي والعملة",
+      "en": "Jurisdiction & Currency Context"
+    }
+  },
+  "language_selector": {
+    "label": { "ar": "اللغة / Language", "en": "Language / اللغة" },
+    "options": {
+      "ar": { "ar": "العربية", "en": "Arabic" },
+      "en": { "ar": "الإنجليزية", "en": "English" }
+    }
+  },
+  "header_meta": {
+    "source_label": { "ar": "المصدر", "en": "Source" },
+    "accepted_tx_label": { "ar": "المعاملات المعتمدة", "en": "Accepted TX" },
+    "generated_at_label": { "ar": "تاريخ التوليد", "en": "Generated" },
+    "currency_unit": { "ar": "ج.م", "en": "EGP" }
+  },
+  "kpi_labels": {
+    "trial_balance": { "ar": "ميزان المراجعة", "en": "Trial Balance" },
+    "net_income": { "ar": "صافي الدخل", "en": "Net Income" },
+    "net_cash_flow": { "ar": "صافي التدفق النقدي", "en": "Net Cash Flow" },
+    "variance_delta": { "ar": "فرق التوازن", "en": "Balance Variance" }
+  },
+  "status_badges": {
+    "balanced": { "ar": "متوازن حتمياً", "en": "Deterministically Balanced" },
+    "unbalanced": { "ar": "غير متوازن", "en": "Unbalanced" },
+    "profit": { "ar": "ربح", "en": "Profit" },
+    "loss": { "ar": "خسارة", "en": "Loss" }
+  },
+  "tabs": {
+    "separate_revenues": { "ar": "الإيرادات المنفصلة", "en": "Separate Revenues" },
+    "separate_expenses": { "ar": "المصروفات المنفصلة", "en": "Separate Expenses" },
+    "cumulative_balance_sheet": {
+      "ar": "المركز المالي التراكمي (Q1-Q4)",
+      "en": "Cumulative Balance Sheet (Q1-Q4)"
+    },
+    "budget_control_variances": {
+      "ar": "الرقابة على الموازنة والانحرافات",
+      "en": "Budget Control & Variances"
+    }
+  },
+  "dashboards_catalog": {
+    "enterprise_board": {
+      "ar": "لوحة المؤسسة والموازنات (EGY / SAU / MAR / MULTI_FX)",
+      "en": "Enterprise & Budget Board (EGY / SAU / MAR / MULTI_FX)"
+    },
+    "policy_ews_board": {
+      "ar": "لوحة السياسات والإنذار المبكر (المغرب / السعودية)",
+      "en": "Sovereign Policy & EWS Board (MAR / SAU)"
+    }
+  },
+  "deliverables_catalog": {
+    "INT_RATE_RPT": {
+      "kind": "report",
+      "jurisdictions": ["MAR", "SAU"],
+      "ar": "تقرير تطورات أسعار الفائدة العالمية وانعكاساتها على المالية العامة (المغرب / السعودية)",
+      "en": "Global Interest Rates & Public Finance Impact (Morocco / Saudi Arabia)"
+    },
+    "OIL_BUDGET_RPT": {
+      "kind": "report",
+      "jurisdictions": ["MAR", "SAU"],
+      "ar": "تقرير تأثير ارتفاع أسعار النفط العالمية على الموازنة العامة",
+      "en": "Oil Price Surge Impact on the General Budget"
+    },
+    "INT_RATE_EWS_DASH": {
+      "kind": "dashboard",
+      "jurisdictions": ["MAR", "SAU"],
+      "ar": "لوحة الإنذار المبكر لمخاطر ارتفاع سعر الفائدة وخدمة الدين",
+      "en": "Early Warning Dashboard: Interest Rate Risk & Debt Service"
+    },
+    "OIL_BUDGET_DASH": {
+      "kind": "dashboard",
+      "jurisdictions": ["MAR", "SAU"],
+      "ar": "لوحة أثر ارتفاع أسعار النفط على الموازنة العامة",
+      "en": "Dashboard: Oil Price Surge Impact on the Budget"
+    },
+    "EXT_DEBT_RPT": {
+      "kind": "report",
+      "jurisdictions": ["MAR", "SAU"],
+      "ar": "تقرير مؤشرات استدامة الدين الخارجي (المغرب / السعودية)",
+      "en": "External Debt Sustainability Indicators (Morocco / Saudi Arabia)"
+    }
+  },
+  "accounts_coa": {
+    "4101": {
+      "ar": "إيرادات التطوير العقاري والمدن الذكية",
+      "en": "Real Estate & Smart Cities Development Revenue"
+    },
+    "4102": {
+      "ar": "إيرادات التشغيل والخدمات الذكية",
+      "en": "Operations & Smart Services Revenue"
+    },
+    "4103": {
+      "ar": "إيرادات المنح والعوائد المالية المرتبطة",
+      "en": "Grants & Related Financial Income"
+    }
+  },
+  "revenue_table_columns": {
+    "account_code": { "ar": "رمز الحساب", "en": "Account Code" },
+    "account_name": { "ar": "اسم الحساب", "en": "Account Name" },
+    "amount_egp": { "ar": "القيمة", "en": "Amount" }
+  },
+  "fx_simulation": {
+    "slider_label": {
+      "ar": "محاكاة افتراض صدمة الصرف (%)",
+      "en": "FX Shock Simulation (%)"
+    },
+    "table_columns": {
+      "cluster": { "ar": "القطاع", "en": "Cluster" },
+      "fx_exposure_egp": {
+        "ar": "الانكشاف الأجنبي",
+        "en": "FX Exposure"
+      },
+      "shock_impact_egp": {
+        "ar": "أثر الصدمة المحاكاة",
+        "en": "Simulated Shock Impact"
+      }
+    }
+  },
+  "clusters_i18n": {
+    "Sustainable Residential District": {
+      "ar": "الحي السكني المستدام",
+      "en": "Sustainable Residential District"
+    },
+    "Solar & Wind Energy Corridor": {
+      "ar": "ممر الطاقة الشمسية والرياح",
+      "en": "Solar & Wind Energy Corridor"
+    },
+    "Smart Business Hub": {
+      "ar": "مركز الأعمال الذكي",
+      "en": "Smart Business Hub"
+    },
+    "3D Smart Printing & IoT Zone": {
+      "ar": "منطقة الطباعة الذكية ثلاثية الأبعاد وإنترنت الأشياء",
+      "en": "3D Smart Printing & IoT Zone"
+    }
+  },
+  "expert_overlay_and_print": {
+    "edit_section": { "ar": "تعديل الفقرة (طبقة الخبير)", "en": "Edit Section (Expert Overlay)" },
+    "regenerate_section": { "ar": "إعادة توليد الجزء المحدد", "en": "Regenerate Section" },
+    "print_enterprise": { "ar": "نسخة الطباعة للمؤسسة", "en": "Enterprise Print View" },
+    "print_ministry": { "ar": "نسخة الطباعة لوزارة المالية", "en": "Ministry of Finance Print View" },
+    "overlay_disclaimer": {
+      "ar": "التعديلات تُحفظ في طبقة مستقلة دون المساس بالمحتوى والأرقام الأصلية.",
+      "en": "Edits persist in an immutable overlay without altering original content or figures."
+    }
+  },
+  "governance_badges": {
+    "balanced": {
+      "ar": "متوازن حتمياً",
+      "en": "Deterministically Balanced"
+    },
+    "immutable_note": {
+      "ar": "الأرقام المعتمدة غير قابلة للتعديل؛ وتُسجَّل أي محاكاة كسيناريو مراجعة بشرية.",
+      "en": "Verified figures are immutable; any simulation is logged as a human-review scenario."
+    }
+  }
+}

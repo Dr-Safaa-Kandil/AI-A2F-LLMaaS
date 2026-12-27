@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "sector_master_coa",
+  "languages": ["ar", "en"],
+  "standards_mapping": {
+    "enterprise": ["IAS", "IFRS"],
+    "public_sector_bridge": ["IPSAS", "GFS"]
+  },
+  "accounts": [
+    {
+      "code": "1000",
+      "name_ar": "الأصول المتداولة",
+      "name_en": "Current Assets",
+      "normal_balance": "debit",
+      "statement": "balance_sheet",
+      "gfs_economic_class": "321_financial_assets",
+      "standard_ref": "IAS 1 / IPSAS 1"
+    },
+    {
+      "code": "1100",
+      "name_ar": "النقدية وما في حكمها",
+      "name_en": "Cash and Cash Equivalents",
+      "normal_balance": "debit",
+      "statement": "balance_sheet",
+      "gfs_economic_class": "3212_currency_deposits",
+      "standard_ref": "IAS 7 / IPSAS 2"
+    },
+    {
+      "code": "2000",
+      "name_ar": "الالتزامات المتداولة",
+      "name_en": "Current Liabilities",
+      "normal_balance": "credit",
+      "statement": "balance_sheet",
+      "gfs_economic_class": "33_liabilities",
+      "standard_ref": "IAS 1 / IPSAS 1"
+    },
+    {
+      "code": "3000",
+      "name_ar": "حقوق الملكية / صافي الأصول",
+      "name_en": "Equity / Net Assets",
+      "normal_balance": "credit",
+      "statement": "balance_sheet",
+      "gfs_economic_class": "3_net_worth",
+      "standard_ref": "IAS 1 / IPSAS 1"
+    },
+    {
+      "code": "4000",
+      "name_ar": "الإيرادات التشغيلية",
+      "name_en": "Operating Revenue",
+      "normal_balance": "credit",
+      "statement": "income_statement",
+      "gfs_economic_class": "1_revenue",
+      "standard_ref": "IFRS 15 / IPSAS 9"
+    },
+    {
+      "code": "5000",
+      "name_ar": "المصروفات التشغيلية",
+      "name_en": "Operating Expenses",
+      "normal_balance": "debit",
+      "statement": "income_statement",
+      "gfs_economic_class": "2_expense",
+      "standard_ref": "IAS 1 / IPSAS 1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "theme_id": "DEC-03-CALM-LOW-GLARE",
+  "palette": {
+    "primary_turquoise": "#0F766E",
+    "soft_gray_bg": "#F4F6F8",
+    "muted_orange_accent": "#C26D1F",
+    "soft_green_badge": "#EAF6EE",
+    "ink_dark": "#111827",
+    "border_subtle": "#CBD5E1"
+  },
+  "typography": {
+    "font_family_ar": "Cairo, Tahoma, Arial, sans-serif",
+    "font_family_en": "Inter, Arial, sans-serif",
+    "body_weight": 500,
+    "heading_weight": 700
+  },
+  "layout": {
+    "card_border_radius": "10px",
+    "gradient_frame": "linear-gradient(135deg, #F4F6F8 0%, #EAF6EE 100%)"
+  },
+  "analytics": {
+    "gtm_container_id": ""
+  }
+}

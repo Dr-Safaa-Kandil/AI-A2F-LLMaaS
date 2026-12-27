@@ -1,0 +1,228 @@
+{
+  "metadata": {
+    "project": "AI-A2F-Proj (DEC-03 Decision Compass) — Dar for Smart Cities",
+    "source_warehouse": "dar_smart_cities_1100_fx_public_finance_warehouse",
+    "generated_at": "2026-12-20T20:26:34.816534",
+    "layer": "Layer 1 — Deterministic Python Engine",
+    "accepted_transactions": 1100,
+    "rejected_transactions": 0,
+    "documentation_ar": "عقد التحقق الحتمي لدار للمدن الذكية (الطبقة الأولى) ضمن مشروع AI-A2F-Proj مع الحفاظ على المخرجات الرقمية المعتمدة.",
+    "documentation_en": "Deterministic verification contract for Dar for Smart Cities (Layer 1) under AI-A2F-Proj preserving all approved figures."
+  },
+  "provenance": {
+    "origin_type": "hackathon_invitation_repurposed_research",
+    "inviting_senders": [
+      "EgyptFwd@itida.org.eg",
+      "impact-hackathon@itida.gov.eg"
+    ],
+    "invitation_dates": [
+      "2026-12-15",
+      "2026-12-16"
+    ],
+    "submission_target_date": "2026-12-17",
+    "submission_verification_status": "unconfirmed_missing_file_reported",
+    "egypt_sovereign_data_used": false,
+    "target_sovereign_context": [
+      "MAR",
+      "SAU"
+    ],
+    "legacy_baseline_kept": "EGY",
+    "bilingual_documentation_policy": {
+      "ar_reader": "Dr. Safaa",
+      "en_reviewer": "Eng. Nesreen",
+      "enforce_on": [
+        "file_headers",
+        "functions",
+        "key_blocks"
+      ]
+    },
+    "documentation_ar": "منشأ المشروع: دعوات هاكاثون إمباكت وتحويل الجهد إلى مشروع بحثي تدريبي دون أي بيانات سيادية مصرية.",
+    "documentation_en": "Origin: Impact Hackathon invitations repurposed into a training/R&D project with zero Egyptian sovereign data."
+  },
+  "multi_entity_governance": {
+    "group_name_ar": "مؤسسة دار للمدن الذكية",
+    "group_name_en": "Dar for Smart Cities",
+    "hq_country": "SAU",
+    "sovereign_linkage_targets": [
+      "MAR",
+      "SAU"
+    ],
+    "currency_contexts": {
+      "EGY": {
+        "iso": "EGP",
+        "ar": "ج.م",
+        "en": "EGP",
+        "role": "legacy_baseline_preserved"
+      },
+      "SAU": {
+        "iso": "SAR",
+        "ar": "ر.س",
+        "en": "SAR",
+        "role": "sovereign_reference"
+      },
+      "MAR": {
+        "iso": "MAD",
+        "ar": "د.م",
+        "en": "MAD",
+        "role": "sovereign_budget_linkage"
+      },
+      "MULTI_FX": {
+        "iso": "MULTI_FX",
+        "ar": "متعدد العملات (SAR/MAD/EGP/USD)",
+        "en": "Multi-FX (SAR/MAD/EGP/USD)",
+        "role": "consolidated_multinational_view"
+      }
+    },
+    "branches": [
+      {
+        "code": "SAU-HQ",
+        "country": "SAU",
+        "currency": "SAR",
+        "role": "reference_sovereign_anchor"
+      },
+      {
+        "code": "MAR-BR",
+        "country": "MAR",
+        "currency": "MAD",
+        "role": "sovereign_budget_linkage"
+      },
+      {
+        "code": "EGY-BR",
+        "country": "EGY",
+        "currency": "EGP",
+        "role": "legacy_baseline_operations"
+      }
+    ],
+    "deliverables_catalog": [
+      "INT_RATE_RPT",
+      "OIL_BUDGET_RPT",
+      "INT_RATE_EWS_DASH",
+      "OIL_BUDGET_DASH",
+      "EXT_DEBT_RPT"
+    ],
+    "documentation_ar": "حوكمة الكيانات المتعددة والعملات مع الإبقاء على أساس مصر والربط السيادي بالمغرب والسعودية.",
+    "documentation_en": "Multi-entity and FX governance preserving the Egypt baseline while linking sovereign policy to Morocco and Saudi Arabia."
+  },
+  "expert_overlay_and_print_policy": {
+    "immutable_verified_metrics": true,
+    "overrides_store": "expert_overrides.jsonl",
+    "dual_dashboard_recommended": true,
+    "print_targets": [
+      "enterprise_board",
+      "ministry_of_finance_mar_sau"
+    ],
+    "documentation_ar": "تعديلات الخبير تُحفظ في طبقة مستقلة غير مدمّرة للأصل مع إخراج نسختي طباعة للمؤسسة ولوزارتي المالية.",
+    "documentation_en": "Expert edits persist in an immutable overlay with dual print outputs for the enterprise and ministries of finance."
+  },
+  "verified_metrics": {
+    "trial_balance_status": {
+      "total_debit_egp": "13035953073.54",
+      "total_credit_egp": "13035953073.54",
+      "difference_egp": "0.00",
+      "is_balanced": true
+    },
+    "accounts_breakdown": {
+      "1111": { "debit_egp": "3358793797.18", "credit_egp": "406033484.50" },
+      "1112": { "debit_egp": "3924610524.69", "credit_egp": "824468447.81" },
+      "1131": { "debit_egp": "0.00", "credit_egp": "147281033.79" },
+      "1132": { "debit_egp": "866066409.62", "credit_egp": "0.00" },
+      "1141": { "debit_egp": "743121627.37", "credit_egp": "0.00" },
+      "1211": { "debit_egp": "248271634.64", "credit_egp": "0.00" },
+      "1212": { "debit_egp": "1524953487.16", "credit_egp": "0.00" },
+      "1213": { "debit_egp": "983692131.88", "credit_egp": "0.00" },
+      "2111": { "debit_egp": "0.00", "credit_egp": "2508645619.04" },
+      "2112": { "debit_egp": "228961807.00", "credit_egp": "0.00" },
+      "2211": { "debit_egp": "0.00", "credit_egp": "256932129.54" },
+      "3101": { "debit_egp": "0.00", "credit_egp": "2975128825.66" },
+      "3102": { "debit_egp": "0.00", "credit_egp": "3924610524.69" },
+      "4101": { "debit_egp": "0.00", "credit_egp": "404789758.30" },
+      "4102": { "debit_egp": "0.00", "credit_egp": "383664971.52" },
+      "4103": { "debit_egp": "0.00", "credit_egp": "338331869.07" },
+      "5101": { "debit_egp": "0.00", "credit_egp": "866066409.62" },
+      "5102": { "debit_egp": "49708275.02", "credit_egp": "0.00" },
+      "5201": { "debit_egp": "108053574.84", "credit_egp": "0.00" },
+      "5202": { "debit_egp": "404213163.33", "credit_egp": "0.00" },
+      "5203": { "debit_egp": "595506640.81", "credit_egp": "0.00" }
+    },
+    "cluster_indicators": {
+      "Sustainable Residential District": {
+        "actual_egp": "2692013717.77",
+        "planned_budget_egp": "2695730884.91",
+        "budget_variance_egp": "-3717167.14",
+        "budget_execution_pct": "99.86",
+        "variance_pct": "-0.14",
+        "fx_exposed_egp": "2692013717.77",
+        "fx_shock_impact_20pct_egp": "538402743.55",
+        "ifrs_ias_standards": ["IAS 16", "IAS 19", "IAS 2", "IAS 21", "IAS 21 / IAS 32", "IAS 21 / IFRS 9", "IAS 32", "IAS 37", "IFRS 15", "IFRS 15 / IAS 2"]
+      },
+      "Solar & Wind Energy Corridor": {
+        "actual_egp": "3508738824.04",
+        "planned_budget_egp": "3543965275.47",
+        "budget_variance_egp": "-35226451.43",
+        "budget_execution_pct": "99.01",
+        "variance_pct": "-0.99",
+        "fx_exposed_egp": "3508738824.04",
+        "fx_shock_impact_20pct_egp": "701747764.81",
+        "ifrs_ias_standards": ["IAS 16", "IAS 19", "IAS 2", "IAS 21", "IAS 21 / IAS 32", "IAS 32", "IAS 37", "IFRS 15", "IFRS 15 / IAS 2"]
+      },
+      "Smart Business Hub": {
+        "actual_egp": "3276631019.43",
+        "planned_budget_egp": "3311088787.94",
+        "budget_variance_egp": "-34457768.51",
+        "budget_execution_pct": "98.96",
+        "variance_pct": "-1.04",
+        "fx_exposed_egp": "3276631019.43",
+        "fx_shock_impact_20pct_egp": "655326203.89",
+        "ifrs_ias_standards": ["IAS 16", "IAS 19", "IAS 2", "IAS 21", "IAS 21 / IAS 32", "IAS 21 / IFRS 9", "IAS 32", "IAS 37", "IFRS 15", "IFRS 15 / IAS 2"]
+      },
+      "3D Smart Printing & IoT Zone": {
+        "actual_egp": "3558569512.30",
+        "planned_budget_egp": "3578853541.56",
+        "budget_variance_egp": "-20284029.26",
+        "budget_execution_pct": "99.43",
+        "variance_pct": "-0.57",
+        "fx_exposed_egp": "3558569512.30",
+        "fx_shock_impact_20pct_egp": "711713902.46",
+        "ifrs_ias_standards": ["IAS 16", "IAS 19", "IAS 2", "IAS 21", "IAS 21 / IAS 32", "IAS 21 / IFRS 9", "IAS 32", "IAS 37", "IFRS 15", "IFRS 15 / IAS 2"]
+      }
+    },
+    "financial_statements": {
+      "separate_revenues_schedule_egp": {
+        "4101": "404789758.30",
+        "4102": "383664971.52",
+        "4103": "338331869.07"
+      },
+      "separate_expenses_schedule_egp": {
+        "5101": "-866066409.62",
+        "5102": "49708275.02",
+        "5201": "108053574.84",
+        "5202": "404213163.33",
+        "5203": "595506640.81"
+      },
+      "income_statement": {
+        "total_revenues_egp": "1126786598.89",
+        "total_expenses_egp": "291415244.38",
+        "net_profit_or_loss_egp": "835371354.51",
+        "result_status": "PROFIT"
+      },
+      "quarterly_balance_sheets": {
+        "2026-Q1": { "total_assets_egp": "2726150371.32", "total_liabilities_egp": "613163187.12", "total_equity_including_net_income_egp": "2112987184.20", "balance_difference_egp": "0.00", "is_balanced": true },
+        "2026-Q2": { "total_assets_egp": "4820986356.88", "total_liabilities_egp": "1223773651.01", "total_equity_including_net_income_egp": "3597212705.87", "balance_difference_egp": "0.00", "is_balanced": true },
+        "2026-Q3": { "total_assets_egp": "7591771336.77", "total_liabilities_egp": "1987873098.25", "total_equity_including_net_income_egp": "5603898238.52", "balance_difference_egp": "0.00", "is_balanced": true },
+        "2026-Q4": { "total_assets_egp": "10271726646.44", "total_liabilities_egp": "2536615941.58", "total_equity_including_net_income_egp": "7735110704.86", "balance_difference_egp": "0.00", "is_balanced": true }
+      },
+      "cash_flow_statement_direct": {
+        "cash_inflows_egp": "8892592358.86",
+        "cash_outflows_egp": "1377782966.10",
+        "net_cash_flow_egp": "7514809392.76"
+      },
+      "budget_control_variance_report": [
+        { "project_cluster": "3D Smart Printing & IoT Zone", "planned_budget_egp": "3578853541.56", "actual_egp": "3558569512.30", "variance_egp": "-20284029.26", "variance_pct": "-0.57%" },
+        { "project_cluster": "Smart Business Hub", "planned_budget_egp": "3311088787.94", "actual_egp": "3276631019.43", "variance_egp": "-34457768.51", "variance_pct": "-1.04%" },
+        { "project_cluster": "Solar & Wind Energy Corridor", "planned_budget_egp": "3543965275.47", "actual_egp": "3508738824.04", "variance_egp": "-35226451.43", "variance_pct": "-0.99%" },
+        { "project_cluster": "Sustainable Residential District", "planned_budget_egp": "2695730884.91", "actual_egp": "2692013717.77", "variance_egp": "-3717167.14", "variance_pct": "-0.14%" }
+      ]
+    }
+  },
+  "audit_exceptions": []
+}

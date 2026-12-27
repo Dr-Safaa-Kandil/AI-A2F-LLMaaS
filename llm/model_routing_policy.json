@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.1",
+  "project": "AI-A2F-Proj",
+  "track": "DEC-03",
+  "policy_tag": "EXTERNAL_OPEN_WEIGHT_LLMaaS",
+  "title": {
+    "ar": "سياسة توجيه النماذج والبيئات البحثية — بوصلة القرار (DEC-03)",
+    "en": "Model Routing & Research Environment Policy — Decision Compass (DEC-03)"
+  },
+  "training_bridge": {
+    "ar": "جسر تدريبي: يوضح للتقنيين حدود استدعاء النماذج، ويؤكد لمتخذي القرار أن الأرقام والقيود والموازين مصدرها المحرك الحتمي (engine/) وليس النماذج اللغوية.",
+    "en": "Training bridge: clarifies model invocation boundaries for engineers and ensures finance decision-makers know verified numbers come from the deterministic Python engine (engine/), not LLMs."
+  },
+  "governance": {
+    "zero_sovereign_raw_data": true,
+    "deterministic_source_of_truth": "engine/ + mdm_sector_coa_bilingual_master.json",
+    "allow_llm_to_mutate_figures": false,
+    "auto_unsupervised_failover_during_audit": false,
+    "fallback_mode_when_unconfigured": "offline_deterministic_fallback",
+    "free_tier_first": true,
+    "external_calls_opt_in_only": true
+  },
+  "reference_open_weight_spec": {
+    "source_slide": "Slide 5 — بوصلة القرار DEC-03",
+    "external_open_weight_llmass": true,
+    "roles": {
+      "reasoning": {
+        "model": "Qwen3.8-27B-FP8",
+        "role_ar": "الاستدلال والتحليل",
+        "role_en": "Reasoning & Analysis"
+      },
+      "arabic_context": {
+        "model": "Karnak-6B-v1.0",
+        "role_ar": "السياق العربي",
+        "role_en": "Arabic Context"
+      },
+      "embedding": {
+        "model": "Qwen3-Embedding-4B",
+        "role_ar": "التضمين المتجهي",
+        "role_en": "Vector Embedding",
+        "free_research_strategy": "precomputed_or_local_fallback"
+      },
+      "reranker": {
+        "model": "Qwen3-Reranker-4B",
+        "role_ar": "إعادة ترتيب النتائج",
+        "role_en": "Search Reranking",
+        "free_research_strategy": "deterministic_order_fallback"
+      }
+    }
+  },
+  "routing_tiers": {
+    "tier_1_deterministic_core": {
+      "enabled": true,
+      "status": "active_default",
+      "requires_api_key": false,
+      "external_open_weight_llmass": false,
+      "hosting": "local_python_and_github_snapshot",
+      "description_ar": "يعمل 100% دون مفاتيح أو إنترنت لضمان الحقيقة الرقمية وتوافق النسختين العربية والإنجليزية.",
+      "description_en": "Runs 100% offline with zero keys to preserve numerical truth and bilingual parity."
+    },
+    "tier_2_research_gateway_primary": {
+      "provider": "OpenRouter",
+      "url": "https://openrouter.ai",
+      "enabled": false,
+      "status": "optional_unused",
+      "external_open_weight_llmass": true,
+      "role": "experimental_external_reasoning_and_comparison",
+      "notes_ar": "مسار بحثي تجريبي معطّل حالياً (Optional / Unused)؛ يُفعَّل فقط عند توفر مفتاح مختبر دون التزام مالي.",
+      "notes_en": "Experimental gateway currently disabled (Optional / Unused); enable only after verified key setup with zero forced spend."
+    },
+    "tier_3_expansion_sandbox": {
+      "provider": "Google AI Studio",
+      "url": "https://aistudio.google.com",
+      "enabled": true,
+      "status": "documented_expansion",
+      "external_open_weight_llmass": false,
+      "role": "expansion_and_long_context_testing",
+      "notes_ar": "مسار توسعي/اختباري موثّق؛ لا يُعدّ تطابقاً وزنياً مع الأوزان المفتوحة الأربعة.",
+      "notes_en": "Documented expansion/testing track; not a weight-equivalent match to the four open-weight models."
+    },
+    "tier_4_secondary_alternatives": {
+      "models": ["DeepSeek", "GLM", "Gemini"],
+      "secondary_gateway": "Groq",
+      "enabled_by_default": false,
+      "status": "disabled_by_default",
+      "notes_ar": "بدائل اختيارية معطلة افتراضياً ما لم تُضبط صراحةً في .env أو أثناء التجربة.",
+      "notes_en": "Optional fallbacks disabled by default unless explicitly configured in .env or during experiments."
+    }
+  },
+  "audit_and_evidence": {
+    "audit_log_path": "AI-A2F-LLMaaS-Stage/llm/llm_audit_log.jsonl",
+    "source_access_log_path": "AI-A2F-LLMaaS-Stage/evidence/source_access_log.md",
+    "required_fields": [
+      "ts",
+      "provider_tier",
+      "external_open_weight_llmass",
+      "model_used",
+      "reference_spec_match",
+      "context"
+    ],
+    "reference_spec_match_enum": [
+      "exact_open_weight",
+      "expansion_non_equivalent",
+      "deterministic_fallback"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "track": "DEC-03",
+  "languages": ["ar", "en"],
+  "required_sections": [
+    "executive_summary",
+    "key_developments",
+    "literature_review",
+    "estimates_comparison",
+    "public_finance_implications",
+    "scenarios",
+    "risks_and_opportunities",
+    "knowledge_gaps",
+    "recommendations_and_alternatives",
+    "sources_and_page_numbers"
+  ],
+  "governance": {
+    "zero_hallucination_numbers": true,
+    "deterministic_engine_source_of_truth": true,
+    "human_in_the_loop_overrides_file": "llm/expert_overrides.jsonl",
+    "source_and_access_date_required": true
+  }
+}
