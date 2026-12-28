@@ -15,8 +15,8 @@
   "provenance_note": {
     "egypt_sovereign_data_used": false,
     "target_sovereign_contexts": ["MAR", "SAU"],
-    "ar": "مشروع بحثي تدريبي نشأ استجابة لدعوات(ITIDA) دون أي بيانات سيادية مصرية، وبتوثيق مزدوج لد. صفاء وم. نسرين.",
-    "en": "Repurposed R&D/training project initiated from(ITIDA) invitations with zero Egyptian sovereign data and AR/EN review support."
+    "ar": "مشروع بحثي تدريبي نشأ استجابة لدعوات دون أي بيانات سيادية مصرية، وبتوثيق مزدوج لد. صفاء وم. نسرين.",
+    "en": "Repurposed R&D/training project initiated from invitations with zero Egyptian sovereign data and AR/EN review support."
   },
   "currency_contexts": {
     "EGY": {
