@@ -1,4 +1,4 @@
-# Core runtime & UI (Streamlit Community Cloud / PaaS)
+﻿# Core runtime & UI (Streamlit Community Cloud / PaaS)
 streamlit>=1.38.0,<2.0.0
 python-dotenv>=1.0.1,<2.0.0
 httpx>=0.27.0,<1.0.0
