@@ -43,5 +43,5 @@
 ## 4. تدقيق الطبقة الثانية والمخرجات الخمسة والطباعة (Layer 2 — RAG, Reports & Print)
 - [ ] `document_rag_pipeline.py` — وسمية `jurisdiction` و`source_url` و`retrieved_at` وحظر أي بيانات سيادية مصرية.
 - [ ] `report_generator.py` — دعم المخرجات الخمسة (`INT_RATE_RPT`, `OIL_BUDGET_RPT`, `INT_RATE_EWS_DASH`, `OIL_BUDGET_DASH`, `EXT_DEBT_RPT`) وطبقة تعديل الخبير.
-- [ ] `dashboard_app.py` — العملة الديناميكية (`EGY / SAU / MAR / MULTI_FX`)، فصل لوحتي المؤسسة والسياسات، وتصدير نسختي الطباعة (المؤسسة ووزارة المالية).
+- [ ] `streamlit_cloud_dashboard.py` (`ui/streamlit_cloud_dashboard.py`) — العملة الديناميكية (`EGY / SAU / MAR / MULTI_FX`)، فصل لوحتي المؤسسة والسياسات، وتصدير نسختي الطباعة (المؤسسة ووزارة المالية).
 - [ ] `smoke_test_rag_report.py` — فحص وجود `provenance`، حظر البيانات السيادية المصرية، وتطابق مفاتيح `ar/en`.

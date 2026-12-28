@@ -49,4 +49,4 @@
 * **الرقم** يأتي من **الطبقة الأولى** (`dar_smart_cities_1100_engine.py` / `dar_1100_verified_contract.json`).
 * **السياق المعياري** يأتي من **RAG** (`document_rag_pipeline.py` و`llm_service_client.py`).
 * **الافتراضات والملاحظات** تُحفظ في **`scenario_overrides.sql`** و**`expert_overrides.jsonl`** ولا تُعدّل **`journal_entries`**.
-* **العرض والطباعة** يعتمدان على **`dashboard_app.py`** و**`report_generator.py`** لإخراج نسختي مجلس إدارة المؤسسة ووزارتي المالية (`MAR / SAU`).
+* **العرض والطباعة** يعتمدان على **`streamlit_cloud_dashboard.py`** (`ui/streamlit_cloud_dashboard.py`) و**`report_generator.py`** لإخراج نسختي مجلس إدارة المؤسسة ووزارتي المالية (`MAR / SAU`).

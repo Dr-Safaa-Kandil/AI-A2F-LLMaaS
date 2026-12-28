@@ -9,9 +9,11 @@
 *.pem
 *.secret
 secrets/
+.streamlit/secrets.toml
 
-# AR: إبقاء القالب المرجعي بدون مفاتيح حقيقية | EN: Keep template without real keys
+# AR: إبقاء القوالب المرجعية بدون مفاتيح حقيقية | EN: Keep templates without real keys
 !.env.example
+!.streamlit/secrets.toml.example
 
 # ============================================================
 # AR: 2. ملفات Python وبيئات العمل الافتراضية

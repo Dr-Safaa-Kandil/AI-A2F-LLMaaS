@@ -15,6 +15,7 @@ EN: Bilingual interactive Streamlit dashboard for AI-A2F-Proj (Accounting to Pub
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -24,8 +25,8 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-# AR: تعريف المسارات الأساسية مع حل مرن للمجلدات الفرعية في المشروع.
-# EN: Define core file paths with flexible resolution across project subdirectories.
+# AR: تعريف المسارات الأساسية مع حل مرن للمجلدات الفرعية في المشروع (متوافق مع المحلي والسحابة).
+# EN: Define core file paths with flexible resolution across project subdirectories (local & cloud safe).
 UI_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = UI_DIR.parent
 
@@ -42,6 +43,7 @@ CONTRACT_PATH = _resolve_file(
     "dar_1100_verified_contract.json",
     PROJECT_ROOT / "engine",
     PROJECT_ROOT / "contracts",
+    PROJECT_ROOT / "submission_snapshot",
     PROJECT_ROOT,
     UI_DIR,
 )
@@ -99,29 +101,80 @@ INDICATOR_REGISTRY: dict[str, dict[str, Any]] = {
 }
 
 
-def _load_json(path: Path) -> dict[str, Any]:
+@st.cache_data(show_spinner=False)
+def _load_json_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
+    _ = mtime_ns
+    path = Path(path_str)
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _append_expert_override(entry: dict[str, Any]) -> None:
-    OVERRIDES_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with OVERRIDES_PATH.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+def _load_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        mtime_ns = path.stat().st_mtime_ns
+    except OSError:
+        mtime_ns = 0
+    return _load_json_cached(str(path), mtime_ns)
+
+
+def _get_runtime_mode() -> str:
+    if os.getenv("STREAMLIT_SHARING_MODE") or os.getenv("HOSTNAME", "").startswith("streamlit"):
+        return "Streamlit Cloud (PaaS)"
+    return "Local Host (Fallback Ready)"
+
+
+def _has_openrouter_key() -> bool:
+    try:
+        if "OPENROUTER_API_KEY" in st.secrets and str(st.secrets["OPENROUTER_API_KEY"]).strip():
+            return True
+    except Exception:
+        pass
+    return bool(os.getenv("OPENROUTER_API_KEY", "").strip())
+
+
+def _append_expert_override(entry: dict[str, Any]) -> tuple[bool, str]:
+    session_list: list[dict[str, Any]] = st.session_state.setdefault("session_overrides", [])
+    session_list.insert(0, entry)
+    try:
+        OVERRIDES_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with OVERRIDES_PATH.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        return True, "disk"
+    except OSError:
+        return False, "session_only"
 
 
 def _load_expert_overrides(limit: int = 20) -> list[dict[str, Any]]:
-    if not OVERRIDES_PATH.exists():
-        return []
-    lines = [ln.strip() for ln in OVERRIDES_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    items: list[dict[str, Any]] = []
-    for ln in lines[-limit:]:
+    records: list[dict[str, Any]] = []
+    seen_ts: set[str] = set()
+
+    for item in st.session_state.get("session_overrides", []):
+        if isinstance(item, dict):
+            ts = str(item.get("ts", ""))
+            if ts:
+                seen_ts.add(ts)
+            records.append(item)
+
+    if OVERRIDES_PATH.exists():
         try:
-            items.append(json.loads(ln))
-        except json.JSONDecodeError:
-            continue
-    return list(reversed(items))
+            lines = [ln.strip() for ln in OVERRIDES_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
+            for ln in reversed(lines[-limit:]):
+                try:
+                    obj = json.loads(ln)
+                    if isinstance(obj, dict):
+                        ts = str(obj.get("ts", ""))
+                        if ts and ts in seen_ts:
+                            continue
+                        records.append(obj)
+                except json.JSONDecodeError:
+                    continue
+        except OSError:
+            pass
+
+    return records[:limit]
 
 
 def _to_decimal(value: Any, default: Decimal = Decimal("0")) -> Decimal:
@@ -240,6 +293,7 @@ def _build_print_markdown(
     lines = [
         f"# {title}",
         "- **Project:** AI-A2F-Proj (DEC-03)",
+        f"- **Runtime:** `{_get_runtime_mode()}`",
         f"- **Context / Currency:** `{context_code}` ({currency_unit})",
         "- **Data Basis:** Synthetic / Research Benchmark (No Egyptian Sovereign Data)",
         f"- **Generated At:** `{datetime.now(timezone.utc).isoformat()}`",
@@ -372,7 +426,7 @@ def _render_indicator_override_panel(
             elif not confirmed:
                 st.error("يرجى تفعيل مربع الإقرار أولاً." if is_ar else "Please check the confirmation box first.")
             else:
-                _append_expert_override(
+                saved_disk, mode = _append_expert_override(
                     {
                         "ts": datetime.now(timezone.utc).isoformat(),
                         "context": context_code,
@@ -387,11 +441,18 @@ def _render_indicator_override_panel(
                         "isolation_mode": "SEPARATED_SCENARIO_ONLY",
                     }
                 )
-                st.success(
-                    "تم حفظ السيناريو في expert_overrides.jsonl دون المساس بالبيانات الأصلية."
-                    if is_ar
-                    else "Saved to expert_overrides.jsonl without modifying verified data."
-                )
+                if saved_disk:
+                    st.success(
+                        "تم حفظ السيناريو في expert_overrides.jsonl دون المساس بالبيانات الأصلية."
+                        if is_ar
+                        else "Saved to expert_overrides.jsonl without modifying verified data."
+                    )
+                else:
+                    st.warning(
+                        f"تم حفظ السيناريو في جلسة التشغيل الحالية ({mode}) لأن نظام الملفات السحابي للقراءة فقط."
+                        if is_ar
+                        else f"Saved in active session ({mode}) because the cloud filesystem is read-only."
+                    )
         return proposed
 
 
@@ -430,10 +491,21 @@ def main() -> None:
         key="a2f_board_mode",
     )
 
+    st.sidebar.caption(f"Runtime: `{_get_runtime_mode()}`")
+    if not _has_openrouter_key():
+        st.sidebar.caption(
+            "LLM Key: Deterministic Fallback" if lang == "en" else "مفتاح LLM: وضع حتمي احتياطي"
+        )
+
     _apply_direction_css(lang)
 
     if not contract:
         st.error(f"لم يتم العثور على ملف العقد الحتمي: `{CONTRACT_PATH}`")
+        st.info(
+            "تأكد من وجود `dar_1100_verified_contract.json` داخل المستودع (المحلي أو المرفوع على Streamlit Cloud)."
+            if lang == "ar"
+            else "Ensure `dar_1100_verified_contract.json` is present in the repository (local or Streamlit Cloud)."
+        )
         st.stop()
 
     title_text = (
@@ -487,7 +559,7 @@ def main() -> None:
                 }
                 for code, info in catalog.items()
             ]
-            st.dataframe(pd.DataFrame(cat_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(cat_rows), width="stretch", hide_index=True)
     else:
         verified = contract.get("verified_metrics", {})
         fs = verified.get("financial_statements", {})
@@ -539,7 +611,7 @@ def main() -> None:
                 for code, amt in rev_map.items()
             ]
             rev_df = pd.DataFrame(rows)
-            st.dataframe(rev_df, use_container_width=True, hide_index=True)
+            st.dataframe(rev_df, width="stretch", hide_index=True)
             st.download_button(
                 label="تصدير الإيرادات CSV (Excel)" if lang == "ar" else "Export Revenues CSV (Excel)",
                 data=rev_df.to_csv(index=False).encode("utf-8-sig"),
@@ -553,21 +625,21 @@ def main() -> None:
                 col_code = "رمز الحساب" if lang == "ar" else "Account Code"
                 col_amt = f'{"القيمة" if lang == "ar" else "Amount"} ({currency_unit})'
                 exp_df = pd.DataFrame([{col_code: k, col_amt: _format_num(v)} for k, v in exp_map.items()])
-                st.dataframe(exp_df, use_container_width=True, hide_index=True)
+                st.dataframe(exp_df, width="stretch", hide_index=True)
             else:
                 st.info("لا توجد بيانات مصروفات منفصلة." if lang == "ar" else "No separate expenses schedule found.")
 
         with tab_bs:
             qbs_rows = _extract_quarterly_bs(contract)
             if qbs_rows:
-                st.dataframe(pd.DataFrame(qbs_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(qbs_rows), width="stretch", hide_index=True)
             else:
                 st.info("لا توجد بيانات مركز مالي ربعي." if lang == "ar" else "No quarterly balance sheet found.")
 
         with tab_ctrl:
             ctrl_rows = _extract_budget_variance(contract)
             if ctrl_rows:
-                st.dataframe(pd.DataFrame(ctrl_rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(ctrl_rows), width="stretch", hide_index=True)
             else:
                 st.info("لا توجد تقارير انحراف موازنة." if lang == "ar" else "No budget control variance report found.")
 
@@ -597,7 +669,7 @@ def main() -> None:
             for item in clusters_data
         ]
         fx_df = pd.DataFrame(fx_rows)
-        st.dataframe(fx_df, use_container_width=True, hide_index=True)
+        st.dataframe(fx_df, width="stretch", hide_index=True)
 
         _render_indicator_override_panel("FX_SHOCK", total_fx_exposure, context_code, currency_unit, lang)
         _render_indicator_override_panel("INT_RATE", total_fx_exposure, context_code, currency_unit, lang)
@@ -607,7 +679,7 @@ def main() -> None:
         st.caption(_tr(i18n, lang, "expert_overlay_and_print", "overlay_disclaimer", ""))
         recent_overrides = _load_expert_overrides(limit=15)
         if recent_overrides:
-            st.dataframe(pd.DataFrame(recent_overrides), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(recent_overrides), width="stretch", hide_index=True)
 
         p1, p2, p3 = st.columns(3)
         ent_md = _build_print_markdown("enterprise", lang, context_code, currency_unit, contract, recent_overrides)
