@@ -1,13 +1,13 @@
 """
-AR: سكريبت تشغيل المحرك الحتمي على المستودع الكامل (1100 معاملة) لمشروع AI-A2F-Proj (DEC-03).
-    نشأت فكرة المشروع استجابة لدعوات هاكاثون إمباكت (ITIDA / IMPACT Hackathon في 15-16 ديسمبر 2026)،
+AR: سكريبت تشغيل المحرك الحتمي على المستودع الكامل (1100 معاملة) لمشروع AI-A2F-Proj (VDW).
+    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل بدون أي استخدام لبيانات سيادية مصرية،
     مع الإبقاء على خط الأساس (EGY) وربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU).
     الوظيفة: قراءة المستودع، التحقق من التوازن، عرض القوائم المالية الختامية،
     وإصدار عقد JSON المعتمد مع بيانات المنشأ والحوكمة للربط بطبقة الاسترجاع المعرفي (RAG).
 
-EN: Deterministic engine runner for the full 1,100-transaction warehouse in AI-A2F-Proj (DEC-03).
-    Originated from Impact Hackathon invitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+EN: Deterministic engine runner for the full 1,100-transaction warehouse in AI-A2F-Proj (VDW).
+    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
     R&D/training project with zero use of Egyptian sovereign data, preserving the EGY baseline while
     linking sovereign reference context to Morocco (MAR) and Saudi Arabia (SAU).
     Role: load warehouse, validate trial balance, print statutory statements, and export the verified JSON
@@ -49,7 +49,7 @@ def _attach_governance_metadata(contract_path: Path) -> None:
         "provenance",
         {
             "project_id": "AI-A2F-Proj",
-            "origin_track": "DEC-03",
+            "origin_track": "VDW",
             "origin_type": "hackathon_invitation_repurposed_research",
             "inviting_senders": [
                 "EgyptFwd@itida.org.eg",

@@ -1,6 +1,9 @@
 {
-  "track": "DEC-03",
-  "languages": ["ar", "en"],
+  "track": "VDW",
+  "languages": [
+    "ar",
+    "en"
+  ],
   "required_sections": [
     "executive_summary",
     "key_developments",
@@ -18,5 +21,6 @@
     "deterministic_engine_source_of_truth": true,
     "human_in_the_loop_overrides_file": "llm/expert_overrides.jsonl",
     "source_and_access_date_required": true
-  }
+  },
+  "zero_hallucination_numbers": true
 }

@@ -2,7 +2,7 @@
   "meta": {
     "contract_version": "1.2.2",
     "project_id": "AI-A2F-Research",
-    "project_code": "DEC-03",
+    "project_code": "VDW",
     "default_language": "ar",
     "supported_languages": ["ar", "en"],
     "currency_code": "EGP",
@@ -15,8 +15,8 @@
   "provenance_note": {
     "egypt_sovereign_data_used": false,
     "target_sovereign_contexts": ["MAR", "SAU"],
-    "ar": "مشروع بحثي تدريبي نشأ استجابة لدعوات هاكاثون إمباكت (ITIDA) دون أي بيانات سيادية مصرية، وبتوثيق مزدوج لد. صفاء وم. نسرين.",
-    "en": "Repurposed R&D/training project initiated from Impact Hackathon (ITIDA) invitations with zero Egyptian sovereign data and AR/EN review support."
+    "ar": "مشروع بحثي تدريبي نشأ استجابة لدعوات(ITIDA) دون أي بيانات سيادية مصرية، وبتوثيق مزدوج لد. صفاء وم. نسرين.",
+    "en": "Repurposed R&D/training project initiated from(ITIDA) invitations with zero Egyptian sovereign data and AR/EN review support."
   },
   "currency_contexts": {
     "EGY": {

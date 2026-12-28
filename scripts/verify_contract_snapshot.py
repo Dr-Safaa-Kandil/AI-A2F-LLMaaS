@@ -19,7 +19,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    schema_path = Path("contracts/report_schema_dec03.json")
+    schema_path = Path("contracts/report_schema_VDW.json")
     ui_contract_path = Path("contracts/ui_contract_i18n.json")
     snapshot_dir = Path("submission_snapshot")
 
@@ -33,7 +33,7 @@ def main() -> int:
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     assert schema.get("zero_hallucination_numbers") is True, (
-        "zero_hallucination_numbers must be true in contracts/report_schema_dec03.json"
+        "zero_hallucination_numbers must be true in contracts/report_schema_VDW.json"
     )
 
     ui_contract = {}

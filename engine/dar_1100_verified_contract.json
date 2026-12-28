@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "project": "AI-A2F-Proj (DEC-03 Decision Compass) — Dar for Smart Cities",
+    "project": "AI-A2F-Proj (VDW Decision Compass) — Dar for Smart Cities",
     "source_warehouse": "dar_smart_cities_1100_fx_public_finance_warehouse",
     "generated_at": "2026-12-28T09:43:55.156322",
     "layer": "Layer 1 — Deterministic Python Engine",
@@ -9,7 +9,7 @@
   },
   "provenance": {
     "project_id": "AI-A2F-Proj",
-    "origin_track": "DEC-03",
+    "origin_track": "VDW",
     "egypt_sovereign_data_used": false,
     "target_sovereign_context": [
       "MAR",

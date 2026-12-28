@@ -46,12 +46,12 @@ def test_audit_record_writes_jsonl_line(tmp_path):
 
 
 def test_contract_and_snapshot_alignment():
-    schema_path = Path("contracts/report_schema_dec03.json")
+    schema_path = Path("contracts/report_schema_VDW.json")
     ui_contract_path = Path("contracts/ui_contract_i18n.json")
     snapshot_dir = Path("submission_snapshot")
 
     if not (schema_path.exists() and snapshot_dir.exists()):
-        pytest.skip("report_schema_dec03.json or submission_snapshot directory not present yet.")
+        pytest.skip("report_schema_VDW.json or submission_snapshot directory not present yet.")
 
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     assert schema.get("zero_hallucination_numbers") is True

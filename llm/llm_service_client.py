@@ -1,12 +1,12 @@
 """
-AR: عميل موحّد لفصل الواجهة عن الاستضافة في مشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — DEC-03).
+AR: عميل موحّد لفصل الواجهة عن الاستضافة في مشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — VDW).
     [TRAINING_BRIDGE | جسر تدريبي]: يوضح للتقنيين كيف تُستدعى النماذج كطبقة تفسير فقط، ويُعرّف متخذي القرار
     بأن الأرقام المعتمدة مصدرها المحرك الحتمي (engine/) وليس النماذج اللغوية.
     [EXTERNAL_OPEN_WEIGHT_LLMaaS]: يوثّق النماذج الأربعة المرجعية (Qwen3.8-27B-FP8, Karnak-6B-v1.0,
     Qwen3-Embedding-4B, Qwen3-Reranker-4B) مع دعم بدائل بحثية اختيارية (OpenRouter / DeepSeek / GLM / Gemini)
     ورجوع آمن حتمي عند غياب المفاتيح أو نفاد الحصص المجانية.
 
-EN: Unified service client decoupling UI from LLM hosting for AI-A2F-Proj (Accounting to Public Finance — DEC-03).
+EN: Unified service client decoupling UI from LLM hosting for AI-A2F-Proj (Accounting to Public Finance — VDW).
     [TRAINING_BRIDGE]: Helps engineers understand accounting-safe RAG boundaries and helps finance decision-makers
     see why models never replace deterministic ledger calculations.
     [EXTERNAL_OPEN_WEIGHT_LLMaaS]: Documents the four reference open-weight models (Qwen3.8-27B-FP8,
@@ -172,7 +172,7 @@ class ServiceConfig:
     max_retries: int = 2
     audit_enabled: bool = True
     referer_url: str = ""
-    app_title: str = "AI-A2F-DEC03-Research"
+    app_title: str = "AI-A2F-VDW-Research"
 
     @classmethod
     def from_env(cls, env_path: str = ".env") -> "ServiceConfig":
@@ -202,7 +202,7 @@ class ServiceConfig:
             max_retries=_parse_int_env("LLM_MAX_RETRIES", 2, min_value=0),
             audit_enabled=audit_raw in {"1", "true", "yes", "on"},
             referer_url=os.getenv("LLM_HTTP_REFERER", "").strip(),
-            app_title=os.getenv("LLM_APP_TITLE", "AI-A2F-DEC03-Research").strip(),
+            app_title=os.getenv("LLM_APP_TITLE", "AI-A2F-VDW-Research").strip(),
         )
 
 

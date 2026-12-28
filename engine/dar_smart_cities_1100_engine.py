@@ -1,13 +1,13 @@
 """
-AR: المحرك الحتمي (الطبقة الأولى) لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — DEC-03).
-    نشأت فكرة المشروع استجابة لدعوات هاكاثون إمباكت (ITIDA / IMPACT Hackathon في 15-16 ديسمبر 2026)،
+AR: المحرك الحتمي (الطبقة الأولى) لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — VDW).
+    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل بدون أي استخدام لبيانات سيادية مصرية،
     مع الإبقاء على خط الأساس (EGY) وربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU).
     الوظيفة: قراءة المستودع (1100 معاملة)، التحقق من التوازن، استخراج القوائم المالية،
     وإصدار عقد JSON المعتمد ليكون المصدر الرقمي الوحيد للطبقة الثانية (RAG & LLM).
 
-EN: Layer 1 Deterministic Python Engine for AI-A2F-Proj (Accounting to Public Finance — DEC-03).
-    Originated from Impact Hackathon invitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+EN: Layer 1 Deterministic Python Engine for AI-A2F-Proj (Accounting to Public Finance — VDW).
+    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
     R&D/training project with zero use of Egyptian sovereign data, preserving the EGY baseline while
     linking sovereign reference context to Morocco (MAR) and Saudi Arabia (SAU).
     Role: validate the 1,100-row warehouse, verify double-entry balance, build statutory statements,
@@ -506,7 +506,7 @@ def export_verified_json_contract(
     """
     contract: Dict[str, Any] = {
         "metadata": {
-            "project": "AI-A2F-Proj (DEC-03 Decision Compass) — Dar for Smart Cities",
+            "project": "AI-A2F-Proj (VDW Decision Compass) — Dar for Smart Cities",
             "source_warehouse": "dar_smart_cities_1100_fx_public_finance_warehouse",
             "generated_at": datetime.now().isoformat(),
             "layer": "Layer 1 — Deterministic Python Engine",
@@ -516,7 +516,7 @@ def export_verified_json_contract(
         "provenance": provenance
         or {
             "project_id": "AI-A2F-Proj",
-            "origin_track": "DEC-03",
+            "origin_track": "VDW",
             "egypt_sovereign_data_used": False,
             "target_sovereign_context": ["MAR", "SAU"],
             "legacy_baseline_kept": "EGY",

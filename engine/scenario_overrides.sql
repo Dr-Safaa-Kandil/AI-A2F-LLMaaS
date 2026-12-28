@@ -1,13 +1,13 @@
 -- ==============================================================================
--- AR: جدول التعديلات والمحاكاة الإدارية لمشروع AI-A2F-Proj (DEC-03).
---     نشأت فكرة المشروع استجابة لدعوات هاكاثون إمباكت (ITIDA / IMPACT Hackathon في 15-16 ديسمبر 2026)،
+-- AR: جدول التعديلات والمحاكاة الإدارية لمشروع AI-A2F-Proj (VDW).
+--     نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
 --     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل بدون أي استخدام لبيانات سيادية مصرية،
 --     مع الإبقاء على خط الأساس (EGY) وربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU).
 --     الوظيفة: فصل التعديل الواعي والمحاكاة الإدارية عن الدفتر غير القابل
 --              للتعديل (journal_entries) مع ربطها ببصمة العقد ودور المراجع.
 --
--- EN: Scenario overrides & expert-review table for AI-A2F-Proj (DEC-03).
---     Originated from Impact Hackathon invitations (ITIDA, Dec 15-16, 2026) and repurposed into an
+-- EN: Scenario overrides & expert-review table for AI-A2F-Proj (VDW).
+--     Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an
 --     independent R&D/training project with zero use of Egyptian sovereign data, preserving the EGY
 --     baseline while linking sovereign reference context to Morocco (MAR) and Saudi Arabia (SAU).
 --     Role: decouple human-in-the-loop overrides and FX/budget simulations from the immutable ledger

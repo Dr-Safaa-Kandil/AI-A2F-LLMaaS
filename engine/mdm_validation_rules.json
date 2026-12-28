@@ -1,5 +1,5 @@
 {
-  "policy_id": "MDM-PRE-INGEST-DEC03",
+  "policy_id": "MDM-PRE-INGEST-VDW",
   "mode": "fail_closed_before_posting",
   "rules": [
     {

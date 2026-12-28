@@ -1,12 +1,12 @@
 """
-AR: لوحة عرض تفاعلية ثنائية اللغة لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — المسار الموازي DEC-03).
-    نشأت فكرة المشروع استجابة لدعوات هاكاثون إمباكت (ITIDA / IMPACT Hackathon في 15-16 ديسمبر 2026)،
+AR: لوحة عرض تفاعلية ثنائية اللغة لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — المسار الموازي VDW).
+    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل يعتمد على بيانات تجريبية/اصطناعية لأغراض المحاكاة،
     مع ربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU) والإبقاء على خط الأساس (EGY).
     التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم قراءة د. صفاء بالعربية ومراجعة م. نسرين بالإنجليزية.
 
-EN: Bilingual interactive Streamlit dashboard for AI-A2F-Proj (Accounting to Public Finance — DEC-03 parallel track).
-    Originated from Impact Hackathon invitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+EN: Bilingual interactive Streamlit dashboard for AI-A2F-Proj (Accounting to Public Finance — VDW parallel track).
+    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
     R&D/training project using synthetic/benchmark data for simulation, targeting sovereign policy linkage for
     Morocco (MAR) and Saudi Arabia (SAU) while preserving the EGY baseline.
     Bilingual AR/EN documentation supports Dr. Safaa (AR) and Eng. Nesreen (EN).
@@ -60,7 +60,7 @@ OVERRIDES_PATH = _resolve_file(
     PROJECT_ROOT,
     UI_DIR,
 )
-THEME_TOKENS_PATH = UI_DIR / "theme_tokens_dec03.json"
+THEME_TOKENS_PATH = UI_DIR / "theme_tokens_VDW.json"
 
 CONTEXT_LABELS: dict[str, dict[str, str]] = {
     "EGY": {
@@ -332,7 +332,7 @@ def _build_print_markdown(
     )
     lines = [
         f"# {title}",
-        "- **Project:** AI-A2F-Proj (DEC-03)",
+        "- **Project:** AI-A2F-Proj (VDW)",
         f"- **Runtime:** `{_get_runtime_mode()}`",
         f"- **Context / Currency:** `{context_code}` ({currency_unit})",
         "- **Data Basis:** Synthetic / Research Benchmark (No Egyptian Sovereign Data)",
@@ -497,7 +497,7 @@ def _render_indicator_override_panel(
 
 
 def main() -> None:
-    st.set_page_config(page_title="AI-A2F-Proj | DEC-03 Decision Compass", layout="wide")
+    st.set_page_config(page_title="AI-A2F-Proj | VDW Decision Compass", layout="wide")
 
     i18n = _load_json(I18N_PATH)
     contract = _load_json(CONTRACT_PATH)
@@ -553,18 +553,18 @@ def main() -> None:
         st.stop()
 
     title_text = (
-        "AI-A2F-Proj | من المحاسبة الذكية إلى المالية العامة (DEC-03)"
+        "AI-A2F-Proj | من المحاسبة الذكية إلى المالية العامة (VDW)"
         if lang == "ar"
-        else "AI-A2F-Proj | Accounting to Public Finance (DEC-03)"
+        else "AI-A2F-Proj | Accounting to Public Finance (VDW)"
     )
     st.title(title_text)
 
     gov_note = (
         "الأرقام المعتمدة من المحرك غير قابلة للتعديل المباشر؛ وتُحفظ أي محاكاة كسيناريو مراجعة بشرية. "
-        "مشروع بحثي تدريبي يعتمد على بيانات تجريبية/اصطناعية في إطار هاكاثون إمباكت (ITIDA / DEC-03)، بتوثيق د. صفاء قنديل وم. نسرين."
+        "مشروع بحثي تدريبي يعتمد على بيانات تجريبية/اصطناعية في إطار(ITIDA / VDW)، بتوثيق د. صفاء قنديل وم. نسرين."
         if lang == "ar"
         else "Engine-verified figures are read-only; simulations are logged as human-reviewed scenarios. "
-        "An R&D/training project using synthetic/benchmark data under ITIDA Impact Hackathon (DEC-03), co-documented by Dr. Safaa Kandil and Eng. Nesreen."
+        "An R&D/training project using synthetic/benchmark data under(VDW), co-documented by Dr. Safaa Kandil and Eng. Nesreen."
     )
     st.markdown(
         f'<div class="dec-gov-banner"><strong>{"الحوكمة والمنهجية" if lang == "ar" else "Governance & Methodology"}:</strong> {gov_note}</div>',
@@ -659,7 +659,7 @@ def main() -> None:
             st.download_button(
                 label="تصدير الإيرادات CSV (Excel)" if lang == "ar" else "Export Revenues CSV (Excel)",
                 data=rev_df.to_csv(index=False).encode("utf-8-sig"),
-                file_name=f"DEC03_revenues_{context_code}_{lang}.csv",
+                file_name=f"VDW_revenues_{context_code}_{lang}.csv",
                 mime="text/csv",
             )
 
