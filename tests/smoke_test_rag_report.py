@@ -1,12 +1,12 @@
 """
 AR: اختبار دخاني شامل (End-to-End Smoke Test) لطبقة الاستدلال والتقارير والحوكمة في مشروع AI-A2F-Proj (VDW).
-    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
+    نشأت فكرة المشروع استجابة لدعوات( /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل بدون أي استخدام لبيانات سيادية مصرية.
     يتحقق السكربت من: وجود كتلة provenance في العقد، حظر البيانات السيادية المصرية، تطابق مفاتيح ar/en،
     توليد التقرير ثنائي اللغة، التعديل الجزئي للخبير، وإخراج نسخ الطباعة.
 
 EN: End-to-end smoke test for the reasoning, RAG, reporting, and governance layer of AI-A2F-Proj (VDW).
-    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+    Originated frominvitations (Dec 15-16, 2026) and repurposed into an independent
     R&D/training project with zero use of Egyptian sovereign data.
     Verifies provenance presence, Egyptian sovereign data blocking, AR/EN key parity, bilingual report generation,
     expert section editing, and print-brief exports.

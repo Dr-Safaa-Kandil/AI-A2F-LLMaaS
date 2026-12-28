@@ -1,12 +1,12 @@
 """
 AR: لوحة عرض تفاعلية ثنائية اللغة لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — المسار الموازي VDW).
-    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
+    نشأت فكرة المشروع استجابة لدعوات( /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل يعتمد على بيانات تجريبية/اصطناعية لأغراض المحاكاة،
     مع ربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU) والإبقاء على خط الأساس (EGY).
     التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم قراءة د. صفاء بالعربية ومراجعة م. نسرين بالإنجليزية.
 
 EN: Bilingual interactive Streamlit dashboard for AI-A2F-Proj (Accounting to Public Finance — VDW parallel track).
-    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+    Originated frominvitations (Dec 15-16, 2026) and repurposed into an independent
     R&D/training project using synthetic/benchmark data for simulation, targeting sovereign policy linkage for
     Morocco (MAR) and Saudi Arabia (SAU) while preserving the EGY baseline.
     Bilingual AR/EN documentation supports Dr. Safaa (AR) and Eng. Nesreen (EN).

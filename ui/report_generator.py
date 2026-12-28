@@ -1,11 +1,11 @@
 """
 AR: مولّد التقارير التحليلية ثنائية اللغة (عربي / إنجليزي) للطبقة الثانية في مشروع AI-A2F-Proj (VDW).
-    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
+    نشأت فكرة المشروع استجابة لدعوات( /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل بدون أي استخدام لبيانات سيادية مصرية،
     مع ربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU)، ودعم المخرجات الخمسة وطبقة تعديل الخبير والطباعة.
 
 EN: Bilingual analytical report generator (AR/EN) for Layer 2 of AI-A2F-Proj (Accounting to Public Finance — VDW).
-    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+    Originated frominvitations (Dec 15-16, 2026) and repurposed into an independent
     R&D/training project with zero use of Egyptian sovereign data, supporting MAR/SAU policy linkage,
     the five deliverables catalog, expert_overrides.jsonl persistence, and dual print-brief exports.
 """
