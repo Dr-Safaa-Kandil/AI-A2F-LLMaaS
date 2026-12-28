@@ -63,10 +63,30 @@ OVERRIDES_PATH = _resolve_file(
 THEME_TOKENS_PATH = UI_DIR / "theme_tokens_dec03.json"
 
 CONTEXT_LABELS: dict[str, dict[str, str]] = {
-    "EGY": {"ar": "مصر — الجنيه المصري (EGP)", "en": "Egypt — Egyptian Pound (EGP)", "unit_ar": "ج.م", "unit_en": "EGP"},
-    "SAU": {"ar": "السعودية — الريال السعودي (SAR)", "en": "Saudi Arabia — Saudi Riyal (SAR)", "unit_ar": "ر.س", "unit_en": "SAR"},
-    "MAR": {"ar": "المغرب — الدرهم المغربي (MAD)", "en": "Morocco — Moroccan Dirham (MAD)", "unit_ar": "د.م", "unit_en": "MAD"},
-    "MULTI_FX": {"ar": "متعدد العملات (MULTI_FX)", "en": "Multi-Currency (MULTI_FX)", "unit_ar": "FX", "unit_en": "FX"},
+    "EGY": {
+        "ar": "جمهورية مصر العربية — الجنيه المصري (EGP)",
+        "en": "Arab Republic of Egypt — Egyptian Pound (EGP)",
+        "unit_ar": "ج.م",
+        "unit_en": "EGP",
+    },
+    "SAU": {
+        "ar": "المملكة العربية السعودية — الريال السعودي (SAR)",
+        "en": "Kingdom of Saudi Arabia — Saudi Riyal (SAR)",
+        "unit_ar": "ر.س",
+        "unit_en": "SAR",
+    },
+    "MAR": {
+        "ar": "المملكة المغربية — الدرهم المغربي (MAD)",
+        "en": "Kingdom of Morocco — Moroccan Dirham (MAD)",
+        "unit_ar": "د.م",
+        "unit_en": "MAD",
+    },
+    "MULTI_FX": {
+        "ar": "سياق متعدد العملات / الصرف الأجنبي — (MULTI_FX)",
+        "en": "Multi-Currency / FX Context — (MULTI_FX)",
+        "unit_ar": "FX",
+        "unit_en": "FX",
+    },
 }
 
 INDICATOR_REGISTRY: dict[str, dict[str, Any]] = {
@@ -496,13 +516,17 @@ def main() -> None:
     )
 
     supported_contexts = i18n.get("meta", {}).get("supported_contexts", ["EGY", "SAU", "MAR", "MULTI_FX"])
+    saved_context = st.session_state.get("selected_context_code", "EGY")
+    default_idx = supported_contexts.index(saved_context) if saved_context in supported_contexts else 0
+
     context_code = st.sidebar.selectbox(
         label=_tr(i18n, lang, "context_selector", "label", "Jurisdiction & Currency Context"),
         options=supported_contexts,
-        index=0,
+        index=default_idx,
         format_func=lambda c: _get_context_label(i18n, c, lang),
-        key="a2f_context",
+        key=f"a2f_context_{lang}",
     )
+    st.session_state["selected_context_code"] = context_code
 
     board_mode = st.sidebar.radio(
         label="نوع اللوحة" if lang == "ar" else "Dashboard Mode",

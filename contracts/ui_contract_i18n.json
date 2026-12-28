@@ -1,6 +1,6 @@
 {
   "meta": {
-    "contract_version": "1.2.1",
+    "contract_version": "1.2.2",
     "project_id": "AI-A2F-Research",
     "project_code": "DEC-03",
     "default_language": "ar",
@@ -23,32 +23,32 @@
       "iso": "EGP",
       "ar": "ج.م",
       "en": "EGP",
-      "label_ar": "مصر (الاحتفاظ بالبرمجة الحالية)",
-      "label_en": "Egypt (Legacy Baseline)",
+      "label_ar": "جمهورية مصر العربية — الجنيه المصري (EGP)",
+      "label_en": "Arab Republic of Egypt — Egyptian Pound (EGP)",
       "decimals": 2
     },
     "SAU": {
       "iso": "SAR",
       "ar": "ر.س",
       "en": "SAR",
-      "label_ar": "السعودية (المرجع السيادي)",
-      "label_en": "Saudi Arabia (Sovereign Reference)",
+      "label_ar": "المملكة العربية السعودية — الريال السعودي (SAR)",
+      "label_en": "Kingdom of Saudi Arabia — Saudi Riyal (SAR)",
       "decimals": 2
     },
     "MAR": {
       "iso": "MAD",
       "ar": "د.م",
       "en": "MAD",
-      "label_ar": "المغرب (الربط الموازناتي)",
-      "label_en": "Morocco (Budget Linkage)",
+      "label_ar": "المملكة المغربية — الدرهم المغربي (MAD)",
+      "label_en": "Kingdom of Morocco — Moroccan Dirham (MAD)",
       "decimals": 2
     },
     "MULTI_FX": {
       "iso": "MULTI_FX",
-      "ar": "متعدد العملات (SAR/MAD/EGP/USD)",
-      "en": "Multi-FX (SAR/MAD/EGP/USD)",
-      "label_ar": "المجموعة الموحدة (متعدد الجنسيات)",
-      "label_en": "Consolidated Group (Multi-FX)",
+      "ar": "سياق متعدد العملات / الصرف الأجنبي — (MULTI_FX)",
+      "en": "Multi-Currency / FX Context — (MULTI_FX)",
+      "label_ar": "سياق متعدد العملات / الصرف الأجنبي — (MULTI_FX)",
+      "label_en": "Multi-Currency / FX Context — (MULTI_FX)",
       "decimals": 2
     }
   },
@@ -101,16 +101,16 @@
       "en": "Enterprise & Budget Board (EGY / SAU / MAR / MULTI_FX)"
     },
     "policy_ews_board": {
-      "ar": "لوحة السياسات والإنذار المبكر (المغرب / السعودية)",
-      "en": "Sovereign Policy & EWS Board (MAR / SAU)"
+      "ar": "لوحة السياسات والإنذار المبكر (المملكة المغربية / المملكة العربية السعودية)",
+      "en": "Sovereign Policy & EWS Board (Kingdom of Morocco / Kingdom of Saudi Arabia)"
     }
   },
   "deliverables_catalog": {
     "INT_RATE_RPT": {
       "kind": "report",
       "jurisdictions": ["MAR", "SAU"],
-      "ar": "تقرير تطورات أسعار الفائدة العالمية وانعكاساتها على المالية العامة (المغرب / السعودية)",
-      "en": "Global Interest Rates & Public Finance Impact (Morocco / Saudi Arabia)"
+      "ar": "تقرير تطورات أسعار الفائدة العالمية وانعكاساتها على المالية العامة (المملكة المغربية / المملكة العربية السعودية)",
+      "en": "Global Interest Rates & Public Finance Impact (Kingdom of Morocco / Kingdom of Saudi Arabia)"
     },
     "OIL_BUDGET_RPT": {
       "kind": "report",
@@ -133,8 +133,8 @@
     "EXT_DEBT_RPT": {
       "kind": "report",
       "jurisdictions": ["MAR", "SAU"],
-      "ar": "تقرير مؤشرات استدامة الدين الخارجي (المغرب / السعودية)",
-      "en": "External Debt Sustainability Indicators (Morocco / Saudi Arabia)"
+      "ar": "تقرير مؤشرات استدامة الدين الخارجي (المملكة المغربية / المملكة العربية السعودية)",
+      "en": "External Debt Sustainability Indicators (Kingdom of Morocco / Kingdom of Saudi Arabia)"
     }
   },
   "accounts_coa": {
