@@ -561,7 +561,7 @@ def main() -> None:
 
     gov_note = (
         "الأرقام المعتمدة من المحرك غير قابلة للتعديل المباشر؛ وتُحفظ أي محاكاة كسيناريو مراجعة بشرية. "
-        "مشروع بحثي تدريبي يعتمد على بيانات تجريبية/اصطناعية في إطار(ITIDA / VDW)، بتوثيق د. صفاء قنديل وم. نسرين."
+        "مشروع بحثي تدريبي يعتمد على بيانات تجريبية/اصطناعية في إطار(VDW)، بتوثيق د. صفاء قنديل وم. نسرين."
         if lang == "ar"
         else "Engine-verified figures are read-only; simulations are logged as human-reviewed scenarios. "
         "An R&D/training project using synthetic/benchmark data under(VDW), co-documented by Dr. Safaa Kandil and Eng. Nesreen."
