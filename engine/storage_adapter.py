@@ -1,13 +1,13 @@
 """
 AR: محوّل التخزين والترحيل لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — VDW).
-    نشأت فكرة المشروع استجابة لدعوات(ITIDA /في 15-16 ديسمبر 2026)،
+    نشأت فكرة المشروع استجابة لدعوات( /في 15-16 ديسمبر 2026)،
     وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل بدون أي استخدام لبيانات سيادية مصرية،
     مع الإبقاء على خط الأساس (EGY) وربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU).
     الوظيفة: ترحيل عقد JSON المعتمد (dar_1100_verified_contract.json) إلى Supabase/PostgreSQL
     ضمن معاملة ACID واحدة مع منع التكرار وفحص التوازن الحتمي ودفتر غير قابل للتعديل.
 
 EN: Storage and migration adapter for AI-A2F-Proj (Accounting to Public Finance — VDW).
-    Originated frominvitations (ITIDA, Dec 15-16, 2026) and repurposed into an independent
+    Originated frominvitations (Dec 15-16, 2026) and repurposed into an independent
     R&D/training project with zero use of Egyptian sovereign data, preserving the EGY baseline while
     linking sovereign reference context to Morocco (MAR) and Saudi Arabia (SAU).
     Role: post dar_1100_verified_contract.json to Supabase/PostgreSQL (pgvector + Immutable Ledger + Audit Trail)
