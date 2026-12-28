@@ -135,6 +135,26 @@ def _has_openrouter_key() -> bool:
     return bool(os.getenv("OPENROUTER_API_KEY", "").strip())
 
 
+def _render_safe_dataframe(df: pd.DataFrame, lang: str = "ar") -> None:
+    """Safe table renderer with HTML/Markdown fallback when PyArrow or NumPy ABI is unavailable."""
+    try:
+        st.dataframe(df, width="stretch", hide_index=True)
+    except Exception:
+        if df.empty:
+            st.info("لا توجد بيانات للعرض." if lang == "ar" else "No records to display.")
+            return
+        st.caption(
+            "عرض جدولي احتياطي (تم تجاوز PyArrow بسبب توافق البيئة السحابية)."
+            if lang == "ar"
+            else "Fallback table view (PyArrow bypassed due to cloud runtime compatibility)."
+        )
+        try:
+            st.markdown(df.to_markdown(index=False))
+        except Exception:
+            records = df.to_dict(orient="records")
+            st.json(records)
+
+
 def _append_expert_override(entry: dict[str, Any]) -> tuple[bool, str]:
     session_list: list[dict[str, Any]] = st.session_state.setdefault("session_overrides", [])
     session_list.insert(0, entry)
@@ -559,7 +579,7 @@ def main() -> None:
                 }
                 for code, info in catalog.items()
             ]
-            st.dataframe(pd.DataFrame(cat_rows), width="stretch", hide_index=True)
+            _render_safe_dataframe(pd.DataFrame(cat_rows), lang=lang)
     else:
         verified = contract.get("verified_metrics", {})
         fs = verified.get("financial_statements", {})
@@ -611,7 +631,7 @@ def main() -> None:
                 for code, amt in rev_map.items()
             ]
             rev_df = pd.DataFrame(rows)
-            st.dataframe(rev_df, width="stretch", hide_index=True)
+            _render_safe_dataframe(rev_df, lang=lang)
             st.download_button(
                 label="تصدير الإيرادات CSV (Excel)" if lang == "ar" else "Export Revenues CSV (Excel)",
                 data=rev_df.to_csv(index=False).encode("utf-8-sig"),
@@ -625,21 +645,21 @@ def main() -> None:
                 col_code = "رمز الحساب" if lang == "ar" else "Account Code"
                 col_amt = f'{"القيمة" if lang == "ar" else "Amount"} ({currency_unit})'
                 exp_df = pd.DataFrame([{col_code: k, col_amt: _format_num(v)} for k, v in exp_map.items()])
-                st.dataframe(exp_df, width="stretch", hide_index=True)
+                _render_safe_dataframe(exp_df, lang=lang)
             else:
                 st.info("لا توجد بيانات مصروفات منفصلة." if lang == "ar" else "No separate expenses schedule found.")
 
         with tab_bs:
             qbs_rows = _extract_quarterly_bs(contract)
             if qbs_rows:
-                st.dataframe(pd.DataFrame(qbs_rows), width="stretch", hide_index=True)
+                _render_safe_dataframe(pd.DataFrame(qbs_rows), lang=lang)
             else:
                 st.info("لا توجد بيانات مركز مالي ربعي." if lang == "ar" else "No quarterly balance sheet found.")
 
         with tab_ctrl:
             ctrl_rows = _extract_budget_variance(contract)
             if ctrl_rows:
-                st.dataframe(pd.DataFrame(ctrl_rows), width="stretch", hide_index=True)
+                _render_safe_dataframe(pd.DataFrame(ctrl_rows), lang=lang)
             else:
                 st.info("لا توجد تقارير انحراف موازنة." if lang == "ar" else "No budget control variance report found.")
 
@@ -669,7 +689,7 @@ def main() -> None:
             for item in clusters_data
         ]
         fx_df = pd.DataFrame(fx_rows)
-        st.dataframe(fx_df, width="stretch", hide_index=True)
+        _render_safe_dataframe(fx_df, lang=lang)
 
         _render_indicator_override_panel("FX_SHOCK", total_fx_exposure, context_code, currency_unit, lang)
         _render_indicator_override_panel("INT_RATE", total_fx_exposure, context_code, currency_unit, lang)
@@ -679,7 +699,7 @@ def main() -> None:
         st.caption(_tr(i18n, lang, "expert_overlay_and_print", "overlay_disclaimer", ""))
         recent_overrides = _load_expert_overrides(limit=15)
         if recent_overrides:
-            st.dataframe(pd.DataFrame(recent_overrides), width="stretch", hide_index=True)
+            _render_safe_dataframe(pd.DataFrame(recent_overrides), lang=lang)
 
         p1, p2, p3 = st.columns(3)
         ent_md = _build_print_markdown("enterprise", lang, context_code, currency_unit, contract, recent_overrides)
