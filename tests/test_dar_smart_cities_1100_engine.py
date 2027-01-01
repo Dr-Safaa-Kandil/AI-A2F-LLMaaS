@@ -1,5 +1,5 @@
-# ==============================================================================
-# المشروع: بوصلة القرار (VDW) — مؤشرات تحليلية ذكية للمالية العامة
+﻿# ==============================================================================
+# المشروع:  (VDW) — مؤشرات تحليلية ذكية للمالية العامة
 # الملف: اختبارات ضمان الجودة الآلية (QA Unit Tests) عبر pytest
 # المراجع المعتمدة (الشريحة 7):
 #   - IFRS (International Financial Reporting Standards)
@@ -128,3 +128,4 @@ def test_fx_shock_20pct_and_json_contract(tmp_path: Path):
     data = json.loads(out_json.read_text(encoding="utf-8"))
     assert data["metadata"]["accepted_transactions"] == 1
     assert data["verified_metrics"]["trial_balance_status"]["is_balanced"] is True
+

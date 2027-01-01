@@ -1,5 +1,5 @@
-# سجل الوصول إلى المصادر والبيئات الخارجية | Source & External Environment Access Log
-**Project / المشروع:** AI-A2F-Proj — Decision Compass (`DEC-03`)  
+﻿# سجل الوصول إلى المصادر والبيئات الخارجية | Source & External Environment Access Log
+**Project / المشروع:** AI-A2F-Proj —  (`DEC-03`)  
 **Scope Tag / وسم النطاق:** `[EXTERNAL_OPEN_WEIGHT_LLMaaS]`  
 **Governance Rule / قاعدة الحوكمة:** Zero raw Egyptian sovereign data; deterministic Python engine (`engine/`) remains the sole source of truth for numbers.  
 

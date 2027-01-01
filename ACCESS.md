@@ -1,8 +1,8 @@
-# Access & Usage Policy | سياسة الوصول والاستخدام (`ACCESS.md`)
+﻿# Access & Usage Policy | سياسة الوصول والاستخدام (`ACCESS.md`)
 
 ## 1. Repository Scope | نطاق المستودع
-- **English:** This repository (**AI-A2F-LLMaaS**) is maintained in **Private** mode for controlled academic evaluation, institutional review, and technical training demonstrations related to **Decision Compass (`DEC-03`)** — linking accounting records to public finance analytics (A2F) while separating the deterministic calculation layer from retrieval-augmented generation (RAG).
-- **العربية:** يُدار هذا المستودع (**AI-A2F-LLMaaS**) في وضع **خاص (Private)** لأغراض التقييم الأكاديمي المنضبط، والمراجعة المؤسسية، والعروض التدريبية التقنية المرتبطة بمسار **بوصلة القرار (`DEC-03`)**، حيث يربط القيود المحاسبية بتحليلات المالية العامة (`A2F`) مع فصل طبقة الحساب الحتمي عن طبقة الاسترجاع المعرفي (`RAG`).
+- **English:** This repository (**AI-A2F-LLMaaS**) is maintained in **Private** mode for controlled academic evaluation, institutional review, and technical training demonstrations related to ** (`DEC-03`)** — linking accounting records to public finance analytics (A2F) while separating the deterministic calculation layer from retrieval-augmented generation (RAG).
+- **العربية:** يُدار هذا المستودع (**AI-A2F-LLMaaS**) في وضع **خاص (Private)** لأغراض التقييم الأكاديمي المنضبط، والمراجعة المؤسسية، والعروض التدريبية التقنية المرتبطة بمسار ** (`DEC-03`)**، حيث يربط القيود المحاسبية بتحليلات المالية العامة (`A2F`) مع فصل طبقة الحساب الحتمي عن طبقة الاسترجاع المعرفي (`RAG`).
 
 ## 2. Access Roles | الأدوار والصلاحيات
 - **Owner / Maintainer (المالك / المشرف):** [Dr-Safaa-Kandil](https://github.com/Dr-Safaa-Kandil) — manages settings, collaborators, releases, and security reviews | يتولى إدارة الإعدادات والمتعاونين والإصدارات ومراجعات الأمان.

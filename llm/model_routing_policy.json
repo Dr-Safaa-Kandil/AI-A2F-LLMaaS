@@ -4,8 +4,8 @@
   "track": "VDW",
   "policy_tag": "EXTERNAL_OPEN_WEIGHT_LLMaaS",
   "title": {
-    "ar": "سياسة توجيه النماذج والبيئات البحثية — بوصلة القرار (VDW)",
-    "en": "Model Routing & Research Environment Policy — Decision Compass (VDW)"
+    "ar": "سياسة توجيه النماذج والبيئات البحثية —  (VDW)",
+    "en": "Model Routing & Research Environment Policy —  (VDW)"
   },
   "training_bridge": {
     "ar": "جسر تدريبي: يوضح للتقنيين حدود استدعاء النماذج، ويؤكد لمتخذي القرار أن الأرقام والقيود والموازين مصدرها المحرك الحتمي (engine/) وليس النماذج اللغوية.",
@@ -21,7 +21,7 @@
     "external_calls_opt_in_only": true
   },
   "reference_open_weight_spec": {
-    "source_slide": "Slide 5 — بوصلة القرار VDW",
+    "source_slide": "Slide 5 —  VDW",
     "external_open_weight_llmass": true,
     "roles": {
       "reasoning": {
@@ -105,3 +105,4 @@
     ]
   }
 }
+

@@ -1,4 +1,4 @@
-"""
+﻿"""
 AR: لوحة عرض تفاعلية ثنائية اللغة لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — المسار الموازي VDW).
     نموذج بحث وتطوير تطبيقي ذكي للانتقال من البيانات المحاسبية إلى تقارير تفاعلية في المالية العامة.
     التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم قراءة د. صفاء بالعربية ومراجعة م. نسرين خالد بالإنجليزية.
@@ -623,7 +623,7 @@ def main() -> None:
     AR: ينسّق تهيئة الصفحة، القوائم الجانبية، المؤشرات الحتمية، المحاكاة، والتصدير.
     EN: Orchestrates page setup, sidebar controls, verified KPIs, simulations, and exports.
     """
-    st.set_page_config(page_title="AI-A2F-Proj | VDW Decision Compass", layout="wide")
+    st.set_page_config(page_title="AI-A2F-Proj", layout="wide")
 
     i18n = _load_json(I18N_PATH)
     contract = _load_json(CONTRACT_PATH)
