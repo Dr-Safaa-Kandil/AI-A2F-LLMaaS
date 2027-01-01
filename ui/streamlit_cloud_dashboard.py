@@ -1,15 +1,11 @@
 """
 AR: لوحة عرض تفاعلية ثنائية اللغة لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — المسار الموازي VDW).
-    نشأت فكرة المشروع استجابة لدعوات( /في 15-16 ديسمبر 2026)،
-    وأُعيد توظيف الجهد كمشروع بحثي تدريبي مستقل يعتمد على بيانات تجريبية/اصطناعية لأغراض المحاكاة،
-    مع ربط مرجعي سيادي بالمغرب (MAR) والسعودية (SAU) والإبقاء على خط الأساس (EGY).
-    التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم قراءة د. صفاء بالعربية ومراجعة م. نسرين بالإنجليزية.
+    نموذج بحث وتطوير تطبيقي ذكي للانتقال من البيانات المحاسبية إلى تقارير تفاعلية في المالية العامة.
+    التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم قراءة د. صفاء بالعربية ومراجعة م. نسرين خالد بالإنجليزية.
 
 EN: Bilingual interactive Streamlit dashboard for AI-A2F-Proj (Accounting to Public Finance — VDW parallel track).
-    Originated frominvitations (Dec 15-16, 2026) and repurposed into an independent
-    R&D/training project using synthetic/benchmark data for simulation, targeting sovereign policy linkage for
-    Morocco (MAR) and Saudi Arabia (SAU) while preserving the EGY baseline.
-    Bilingual AR/EN documentation supports Dr. Safaa (AR) and Eng. Nesreen (EN).
+    An applied intelligent R&D prototype for transitioning accounting data into interactive reports in public finance.
+    Bilingual AR/EN documentation supports Dr. Safaa Kandil (AR) and Eng. Nesreen Khaled (EN).
 """
 
 from __future__ import annotations
@@ -25,13 +21,19 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-# AR: تعريف المسارات الأساسية مع حل مرن للمجلدات الفرعية في المشروع (متوافق مع المحلي والسحابة).
-# EN: Define core file paths with flexible resolution across project subdirectories (local & cloud safe).
+# ==============================================================================
+# 1. Paths & Configuration Constants / المسارات والثوابت الأساسية
+# ==============================================================================
+
 UI_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = UI_DIR.parent
 
 
 def _resolve_file(filename: str, *candidates_dirs: Path) -> Path:
+    """
+    AR: يبحث عن ملف ضمن قائمة مجلدات مرشحة ويعيد أول مسار موجود، أو المسار الافتراضي الأول.
+    EN: Resolves a file across candidate directories and returns the first existing path or fallback.
+    """
     for d in candidates_dirs:
         p = d / filename
         if p.exists():
@@ -121,8 +123,17 @@ INDICATOR_REGISTRY: dict[str, dict[str, Any]] = {
 }
 
 
+# ==============================================================================
+# 2. Data Loading, Formatting & I18N Helpers / تحميل البيانات والتنسيق والترجمة
+# ==============================================================================
+
+
 @st.cache_data(show_spinner=False)
 def _load_json_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
+    """
+    AR: يحمّل ملف JSON مع التخزين المؤقت المرتبط بزمن آخر تعديل للملف.
+    EN: Loads a JSON file using Streamlit cache keyed by file modification time.
+    """
     _ = mtime_ns
     path = Path(path_str)
     if not path.exists():
@@ -131,6 +142,10 @@ def _load_json_cached(path_str: str, mtime_ns: int) -> dict[str, Any]:
 
 
 def _load_json(path: Path) -> dict[str, Any]:
+    """
+    AR: واجهة آمنة لقراءة ملف JSON وإرجاع قاموس فارغ عند عدم وجوده.
+    EN: Safe wrapper to read a JSON file and return an empty dict if missing.
+    """
     if not path.exists():
         return {}
     try:
@@ -140,13 +155,38 @@ def _load_json(path: Path) -> dict[str, Any]:
     return _load_json_cached(str(path), mtime_ns)
 
 
+def _format_timestamp_minute(raw_ts: Any) -> str:
+    """
+    AR: يحوّل الطابع الزمني إلى صيغة مقروءة حتى الدقيقة (YYYY-MM-DD HH:MM) دون ثوانٍ أو ميكروثانية.
+    EN: Formats a timestamp into human-readable minute precision (YYYY-MM-DD HH:MM) without seconds.
+    """
+    text = str(raw_ts or "").strip()
+    if not text or text == "N/A":
+        return "N/A"
+    normalized = text.replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(normalized)
+        return dt.strftime("%Y-%m-%d %H:%M")
+    except ValueError:
+        cleaned = text.replace("T", " ")
+        return cleaned[:16] if len(cleaned) >= 16 else cleaned
+
+
 def _get_runtime_mode() -> str:
+    """
+    AR: يحدد بيئة التشغيل الحالية (سحابية Streamlit Cloud أو محلية).
+    EN: Detects the current runtime environment (Streamlit Cloud or local host).
+    """
     if os.getenv("STREAMLIT_SHARING_MODE") or os.getenv("HOSTNAME", "").startswith("streamlit"):
         return "Streamlit Cloud (PaaS)"
     return "Local Host (Fallback Ready)"
 
 
 def _has_openrouter_key() -> bool:
+    """
+    AR: يتحقق من توفر مفتاح OpenRouter في أسرار Streamlit أو متغيرات البيئة.
+    EN: Checks whether OPENROUTER_API_KEY exists in Streamlit secrets or environment variables.
+    """
     try:
         if "OPENROUTER_API_KEY" in st.secrets and str(st.secrets["OPENROUTER_API_KEY"]).strip():
             return True
@@ -155,27 +195,150 @@ def _has_openrouter_key() -> bool:
     return bool(os.getenv("OPENROUTER_API_KEY", "").strip())
 
 
-def _render_safe_dataframe(df: pd.DataFrame, lang: str = "ar") -> None:
-    """Safe table renderer with HTML/Markdown fallback when PyArrow or NumPy ABI is unavailable."""
+def _to_decimal(value: Any, default: Decimal = Decimal("0")) -> Decimal:
+    """
+    AR: يحوّل قيمة رقمية أو نصية إلى Decimal بدقة محاسبية دون كسور عائمة.
+    EN: Converts a value to Decimal for deterministic accounting arithmetic.
+    """
+    if value is None or value == "":
+        return default
     try:
-        st.dataframe(df, width="stretch", hide_index=True)
-    except Exception:
-        if df.empty:
-            st.info("لا توجد بيانات للعرض." if lang == "ar" else "No records to display.")
-            return
-        st.caption(
-            "عرض جدولي احتياطي (تم تجاوز PyArrow بسبب توافق البيئة السحابية)."
-            if lang == "ar"
-            else "Fallback table view (PyArrow bypassed due to cloud runtime compatibility)."
-        )
-        try:
-            st.markdown(df.to_markdown(index=False))
-        except Exception:
-            records = df.to_dict(orient="records")
-            st.json(records)
+        return Decimal(str(value).replace(",", "").strip())
+    except (InvalidOperation, ValueError):
+        return default
+
+
+def _format_num(value: Decimal, decimals: int = 2) -> str:
+    """
+    AR: ينسّق رقم Decimal بفواصل آلاف وعدد محدد من الخانات العشرية.
+    EN: Formats a Decimal value with thousands separators and fixed decimals.
+    """
+    fmt = f"{{:,.{decimals}f}}"
+    return fmt.format(value)
+
+
+def _tr(i18n: dict[str, Any], lang: str, section: str, key: str, fallback: str = "") -> str:
+    """
+    AR: يسترجع نصاً مترجماً من قاموس ui_contract_i18n.json مع قيمة بديلة آمنة.
+    EN: Retrieves a localized string from i18n dictionary with a safe fallback.
+    """
+    node = i18n.get(section, {}).get(key, {})
+    if isinstance(node, dict):
+        return str(node.get(lang) or node.get("en") or node.get("ar") or fallback)
+    return fallback
+
+
+def _get_currency_label(i18n: dict[str, Any], context_code: str, lang: str) -> str:
+    """
+    AR: يعيد رمز العملة المختصر حسب السياق الجغرافي واللغة.
+    EN: Returns the currency unit label for the active jurisdiction and language.
+    """
+    if context_code in CONTEXT_LABELS:
+        return CONTEXT_LABELS[context_code]["unit_ar" if lang == "ar" else "unit_en"]
+    ctx = i18n.get("currency_contexts", {}).get(context_code, {})
+    if isinstance(ctx, dict):
+        return str(ctx.get(lang) or ctx.get("iso") or "EGP")
+    return "ج.م" if lang == "ar" else "EGP"
+
+
+def _get_context_label(i18n: dict[str, Any], context_code: str, lang: str) -> str:
+    """
+    AR: يعيد الاسم الكامل للسياق الجغرافي والعملة باللغة المحددة.
+    EN: Returns the full jurisdiction and currency label in the selected language.
+    """
+    if context_code in CONTEXT_LABELS:
+        return CONTEXT_LABELS[context_code][lang]
+    ctx = i18n.get("currency_contexts", {}).get(context_code, {})
+    if isinstance(ctx, dict):
+        return str(ctx.get(f"label_{lang}", context_code))
+    return context_code
+
+
+# ==============================================================================
+# 3. Contract Extractors & Overrides Persistence / استخراج القوائم وسجل المراجعة
+# ==============================================================================
+
+
+def _extract_revenue_map(contract: dict[str, Any]) -> dict[str, Decimal]:
+    """
+    AR: يستخرج جدول الإيرادات المنفصلة من العقد المحاسبي المعتمد.
+    EN: Extracts the separate revenues schedule from the verified contract.
+    """
+    verified = contract.get("verified_metrics", {})
+    fs = verified.get("financial_statements", {})
+    candidates = [
+        fs.get("separate_revenues_schedule_egp"),
+        contract.get("statutory_statements", {}).get("revenues_by_account"),
+        verified.get("revenues_by_account"),
+    ]
+    for item in candidates:
+        if isinstance(item, dict) and item:
+            return {str(k): _to_decimal(v) for k, v in item.items()}
+    return {}
+
+
+def _extract_expense_map(contract: dict[str, Any]) -> dict[str, Decimal]:
+    """
+    AR: يستخرج جدول المصروفات المنفصلة من العقد المحاسبي المعتمد.
+    EN: Extracts the separate expenses schedule from the verified contract.
+    """
+    verified = contract.get("verified_metrics", {})
+    fs = verified.get("financial_statements", {})
+    raw = fs.get("separate_expenses_schedule_egp", {})
+    if isinstance(raw, dict) and raw:
+        return {str(k): _to_decimal(v) for k, v in raw.items()}
+    return {}
+
+
+def _extract_quarterly_bs(contract: dict[str, Any]) -> list[dict[str, Any]]:
+    """
+    AR: يستخرج قائمة المركز المالي التراكمي للأرباع السنوية (Q1-Q4).
+    EN: Extracts quarterly cumulative balance sheet rows (Q1-Q4).
+    """
+    fs = contract.get("verified_metrics", {}).get("financial_statements", {})
+    qbs = fs.get("quarterly_balance_sheets", {})
+    rows: list[dict[str, Any]] = []
+    if isinstance(qbs, dict):
+        for quarter, vals in qbs.items():
+            if isinstance(vals, dict):
+                rows.append({"quarter": quarter, **vals})
+    return rows
+
+
+def _extract_budget_variance(contract: dict[str, Any]) -> list[dict[str, Any]]:
+    """
+    AR: يستخرج تقرير الرقابة على الموازنة والانحرافات.
+    EN: Extracts the budget control and variance report rows.
+    """
+    fs = contract.get("verified_metrics", {}).get("financial_statements", {})
+    items = fs.get("budget_control_variance_report", [])
+    return items if isinstance(items, list) else []
+
+
+def _extract_fx_clusters(contract: dict[str, Any]) -> list[dict[str, Any]]:
+    """
+    AR: يستخرج مؤشرات الانكشاف للعملات الأجنبية حسب العناقيد التحليلية.
+    EN: Extracts FX-exposed amounts grouped by analytical clusters.
+    """
+    clusters = contract.get("verified_metrics", {}).get("cluster_indicators", {})
+    rows: list[dict[str, Any]] = []
+    if isinstance(clusters, dict) and clusters:
+        for name, info in clusters.items():
+            if isinstance(info, dict):
+                rows.append(
+                    {
+                        "cluster": name,
+                        "exposure_egp": _to_decimal(info.get("fx_exposed_egp")),
+                    }
+                )
+    return rows
 
 
 def _append_expert_override(entry: dict[str, Any]) -> tuple[bool, str]:
+    """
+    AR: يحفظ سيناريو مراجعة بشرية في الجلسة وملف JSONL المستقل دون تعديل العقد الأصلي.
+    EN: Appends a human-reviewed scenario to session state and JSONL overlay without altering contract data.
+    """
     session_list: list[dict[str, Any]] = st.session_state.setdefault("session_overrides", [])
     session_list.insert(0, entry)
     try:
@@ -188,6 +351,10 @@ def _append_expert_override(entry: dict[str, Any]) -> tuple[bool, str]:
 
 
 def _load_expert_overrides(limit: int = 20) -> list[dict[str, Any]]:
+    """
+    AR: يقرأ أحدث سيناريوهات المراجعة البشرية من الجلسة والملف المستقل مع منع التكرار.
+    EN: Loads recent expert override scenarios from session and disk, deduplicating by timestamp.
+    """
     records: list[dict[str, Any]] = []
     seen_ts: set[str] = set()
 
@@ -217,98 +384,9 @@ def _load_expert_overrides(limit: int = 20) -> list[dict[str, Any]]:
     return records[:limit]
 
 
-def _to_decimal(value: Any, default: Decimal = Decimal("0")) -> Decimal:
-    if value is None or value == "":
-        return default
-    try:
-        return Decimal(str(value).replace(",", "").strip())
-    except (InvalidOperation, ValueError):
-        return default
-
-
-def _format_num(value: Decimal, decimals: int = 2) -> str:
-    fmt = f"{{:,.{decimals}f}}"
-    return fmt.format(value)
-
-
-def _tr(i18n: dict[str, Any], lang: str, section: str, key: str, fallback: str = "") -> str:
-    node = i18n.get(section, {}).get(key, {})
-    if isinstance(node, dict):
-        return str(node.get(lang) or node.get("en") or node.get("ar") or fallback)
-    return fallback
-
-
-def _get_currency_label(i18n: dict[str, Any], context_code: str, lang: str) -> str:
-    if context_code in CONTEXT_LABELS:
-        return CONTEXT_LABELS[context_code]["unit_ar" if lang == "ar" else "unit_en"]
-    ctx = i18n.get("currency_contexts", {}).get(context_code, {})
-    if isinstance(ctx, dict):
-        return str(ctx.get(lang) or ctx.get("iso") or "EGP")
-    return "ج.م" if lang == "ar" else "EGP"
-
-
-def _get_context_label(i18n: dict[str, Any], context_code: str, lang: str) -> str:
-    if context_code in CONTEXT_LABELS:
-        return CONTEXT_LABELS[context_code][lang]
-    ctx = i18n.get("currency_contexts", {}).get(context_code, {})
-    if isinstance(ctx, dict):
-        return str(ctx.get(f"label_{lang}", context_code))
-    return context_code
-
-
-def _extract_revenue_map(contract: dict[str, Any]) -> dict[str, Decimal]:
-    verified = contract.get("verified_metrics", {})
-    fs = verified.get("financial_statements", {})
-    candidates = [
-        fs.get("separate_revenues_schedule_egp"),
-        contract.get("statutory_statements", {}).get("revenues_by_account"),
-        verified.get("revenues_by_account"),
-    ]
-    for item in candidates:
-        if isinstance(item, dict) and item:
-            return {str(k): _to_decimal(v) for k, v in item.items()}
-    return {}
-
-
-def _extract_expense_map(contract: dict[str, Any]) -> dict[str, Decimal]:
-    verified = contract.get("verified_metrics", {})
-    fs = verified.get("financial_statements", {})
-    raw = fs.get("separate_expenses_schedule_egp", {})
-    if isinstance(raw, dict) and raw:
-        return {str(k): _to_decimal(v) for k, v in raw.items()}
-    return {}
-
-
-def _extract_quarterly_bs(contract: dict[str, Any]) -> list[dict[str, Any]]:
-    fs = contract.get("verified_metrics", {}).get("financial_statements", {})
-    qbs = fs.get("quarterly_balance_sheets", {})
-    rows: list[dict[str, Any]] = []
-    if isinstance(qbs, dict):
-        for quarter, vals in qbs.items():
-            if isinstance(vals, dict):
-                rows.append({"quarter": quarter, **vals})
-    return rows
-
-
-def _extract_budget_variance(contract: dict[str, Any]) -> list[dict[str, Any]]:
-    fs = contract.get("verified_metrics", {}).get("financial_statements", {})
-    items = fs.get("budget_control_variance_report", [])
-    return items if isinstance(items, list) else []
-
-
-def _extract_fx_clusters(contract: dict[str, Any]) -> list[dict[str, Any]]:
-    clusters = contract.get("verified_metrics", {}).get("cluster_indicators", {})
-    rows: list[dict[str, Any]] = []
-    if isinstance(clusters, dict) and clusters:
-        for name, info in clusters.items():
-            if isinstance(info, dict):
-                rows.append(
-                    {
-                        "cluster": name,
-                        "exposure_egp": _to_decimal(info.get("fx_exposed_egp")),
-                    }
-                )
-    return rows
+# ==============================================================================
+# 4. Rendering & Export Helpers / دوال العرض والتصدير والطباعة
+# ==============================================================================
 
 
 def _build_print_markdown(
@@ -319,11 +397,16 @@ def _build_print_markdown(
     contract: dict[str, Any],
     overrides: list[dict[str, Any]],
 ) -> str:
+    """
+    AR: يبني ملخصاً قابلاً للطباعة بصيغة Markdown لنسخة المؤسسة أو وزارة المالية.
+    EN: Builds a printable Markdown brief for either Enterprise or Ministry of Finance targets.
+    """
     verified = contract.get("verified_metrics", {})
     fs = verified.get("financial_statements", {})
     inc = fs.get("income_statement", {})
     cf = fs.get("cash_flow_statement_direct", {})
     tb = verified.get("trial_balance_status", {})
+    generated_display = _format_timestamp_minute(datetime.now(timezone.utc).isoformat())
 
     title = (
         ("نسخة الطباعة — مجلس إدارة المؤسسة" if target == "enterprise" else "نسخة الطباعة — وزارة المالية (المرجع السيادي MAR/SAU)")
@@ -336,7 +419,7 @@ def _build_print_markdown(
         f"- **Runtime:** `{_get_runtime_mode()}`",
         f"- **Context / Currency:** `{context_code}` ({currency_unit})",
         "- **Data Basis:** Synthetic / Research Benchmark (No Egyptian Sovereign Data)",
-        f"- **Generated At:** `{datetime.now(timezone.utc).isoformat()}`",
+        f"- **Generated At:** `{generated_display}`",
         "",
         "## Key Verified Metrics (Immutable Layer 1)",
         f"- **Trial Balance Difference:** `{tb.get('difference_egp', '0.00')}` ({'Balanced' if tb.get('is_balanced', True) else 'Unbalanced'})",
@@ -354,6 +437,10 @@ def _build_print_markdown(
 
 
 def _apply_direction_css(lang: str) -> None:
+    """
+    AR: يطبق اتجاه الواجهة (RTL/LTR) وأنماط الطباعة والبطاقات الحاكمة.
+    EN: Applies RTL/LTR layout direction, print media rules, and governance banner styling.
+    """
     is_ar = lang == "ar"
     direction = "rtl" if is_ar else "ltr"
     align = "right" if is_ar else "left"
@@ -401,6 +488,28 @@ def _apply_direction_css(lang: str) -> None:
     )
 
 
+def _render_safe_dataframe(df: pd.DataFrame, lang: str = "ar") -> None:
+    """
+    AR: يعرض جدول البيانات مع مسار احتياطي آمن عند تعذر عمل PyArrow.
+    EN: Renders a DataFrame with Markdown/JSON fallback when PyArrow is unavailable.
+    """
+    try:
+        st.dataframe(df, width="stretch", hide_index=True)
+    except Exception:
+        if df.empty:
+            st.info("لا توجد بيانات للعرض." if lang == "ar" else "No records to display.")
+            return
+        st.caption(
+            "عرض جدولي احتياطي (تم تجاوز PyArrow بسبب توافق البيئة السحابية)."
+            if lang == "ar"
+            else "Fallback table view (PyArrow bypassed due to cloud runtime compatibility)."
+        )
+        try:
+            st.markdown(df.to_markdown(index=False))
+        except Exception:
+            st.json(df.to_dict(orient="records"))
+
+
 def _render_indicator_override_panel(
     indicator_key: str,
     reference_exposure: Decimal,
@@ -408,6 +517,10 @@ def _render_indicator_override_panel(
     currency_unit: str,
     lang: str,
 ) -> Decimal:
+    """
+    AR: يعرض لوحة محاكاة مؤشر محكومة علمياً وحفظ التعديلات في طبقة مستقلة.
+    EN: Renders a guided indicator override panel that persists scenarios in an isolated layer.
+    """
     spec = INDICATOR_REGISTRY[indicator_key]
     is_ar = lang == "ar"
     title = spec["title_ar"] if is_ar else spec["title_en"]
@@ -451,7 +564,11 @@ def _render_indicator_override_panel(
                 else "Scientific warning: Large deviation from baseline; document rationale carefully."
             )
 
-        author = st.text_input("المراجع / الخبير" if is_ar else "Reviewer / Author", value="Dr. Safaa", key=f"auth_{indicator_key}")
+        author = st.text_input(
+            "المراجع / الخبير" if is_ar else "Reviewer / Author",
+            value="د. صفاء قنديل" if is_ar else "Dr. Safaa Kandil",
+            key=f"auth_{indicator_key}",
+        )
         note = st.text_area("مبرر التعديل (إلزامي للحفظ)" if is_ar else "Rationale (Required to save)", key=f"note_{indicator_key}")
         confirmed = st.checkbox(
             "أقرّ بحفظ هذا التعديل في ملف سيناريوهات مستقل (expert_overrides.jsonl) دون تعديل العقد الأصلي."
@@ -496,7 +613,16 @@ def _render_indicator_override_panel(
         return proposed
 
 
+# ==============================================================================
+# 5. Main Dashboard Entrypoint / نقطة تشغيل اللوحة الرئيسية
+# ==============================================================================
+
+
 def main() -> None:
+    """
+    AR: ينسّق تهيئة الصفحة، القوائم الجانبية، المؤشرات الحتمية، المحاكاة، والتصدير.
+    EN: Orchestrates page setup, sidebar controls, verified KPIs, simulations, and exports.
+    """
     st.set_page_config(page_title="AI-A2F-Proj | VDW Decision Compass", layout="wide")
 
     i18n = _load_json(I18N_PATH)
@@ -560,21 +686,21 @@ def main() -> None:
     st.title(title_text)
 
     gov_note = (
-        "الأرقام المعتمدة من المحرك غير قابلة للتعديل المباشر؛ وتُحفظ أي محاكاة كسيناريو مراجعة بشرية. "
-        "مشروع بحثي تدريبي يعتمد على بيانات تجريبية/اصطناعية في إطار(VDW)، بتوثيق د. صفاء قنديل وم. نسرين."
+        "نموذج بحث وتطوير تطبيقي ذكي للانتقال من البيانات المحاسبية إلى تقارير تفاعلية في المالية العامة. "
+        "توثيق مشترك: د. صفاء قنديل وم. نسرين خالد."
         if lang == "ar"
-        else "Engine-verified figures are read-only; simulations are logged as human-reviewed scenarios. "
-        "An R&D/training project using synthetic/benchmark data under(VDW), co-documented by Dr. Safaa Kandil and Eng. Nesreen."
+        else "An applied intelligent R&D prototype for transitioning accounting data into interactive reports in public finance. "
+        "Co-documented by Dr. Safaa Kandil and Eng. Nesreen Khaled."
     )
     st.markdown(
-        f'<div class="dec-gov-banner"><strong>{"الحوكمة والمنهجية" if lang == "ar" else "Governance & Methodology"}:</strong> {gov_note}</div>',
+        f'<div class="dec-gov-banner">{gov_note}</div>',
         unsafe_allow_html=True,
     )
 
     meta = contract.get("metadata", {})
     source_name = str(meta.get("source_warehouse") or "dar_smart_cities_1100_fx_public_finance_warehouse")
     accepted_tx = str(meta.get("accepted_transactions") or "1100")
-    generated_at = str(meta.get("generated_at") or "N/A")
+    generated_at = _format_timestamp_minute(meta.get("generated_at") or "N/A")
     currency_unit = _get_currency_label(i18n, context_code, lang)
 
     st.markdown(
