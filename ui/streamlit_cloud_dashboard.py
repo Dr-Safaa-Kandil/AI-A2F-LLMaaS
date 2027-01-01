@@ -1,11 +1,11 @@
-﻿"""
+"""
 AR: لوحة عرض تفاعلية ثنائية اللغة لمشروع AI-A2F-Proj (من المحاسبة الذكية إلى المالية العامة — المسار الموازي VDW).
     نموذج بحث وتطوير تطبيقي ذكي للانتقال من البيانات المحاسبية إلى تقارير تفاعلية في المالية العامة.
-    التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم قراءة د. صفاء بالعربية ومراجعة م. نسرين خالد بالإنجليزية.
+    التوثيق مزدوج اللغة (عربي / إنجليزي) لدعم التدقيق والمراجعة من د. صفاء قنديل وم. نسرين خالد.
 
 EN: Bilingual interactive Streamlit dashboard for AI-A2F-Proj (Accounting to Public Finance — VDW parallel track).
     An applied intelligent R&D prototype for transitioning accounting data into interactive reports in public finance.
-    Bilingual AR/EN documentation supports Dr. Safaa Kandil (AR) and Eng. Nesreen Khaled (EN).
+    Bilingual AR/EN documentation supporting audit and review by Dr. Safaa Kandil and Eng. Nesreen Khaled.
 """
 
 from __future__ import annotations
